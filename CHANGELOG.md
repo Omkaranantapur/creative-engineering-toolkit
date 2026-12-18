@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 (update)
+- Rive: replaced unreachable `rive-app/rive` with official runtimes `rive-app/rive-wasm` (web) and `rive-app/rive-react`, per owner decision. Their READMEs were not read.
+- Owner policy: HyperFrames is the default video engine for work/employer projects; Remotion for personal projects (Remotion license threshold).
+
 ## 2026-12-18
 - Initial creation of the toolkit.
 - Registry of 30 tools checked against upstream READMEs/docs (snapshots dated 2026-10-25 to 2026-12-16).

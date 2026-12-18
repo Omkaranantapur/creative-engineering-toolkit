@@ -15,7 +15,8 @@ How to choose and combine tools. Details and verified commands are on each page 
 
 | Question | Choose |
 |---|---|
-| Team already on React; reusable components; Studio UI | Remotion |
+| Personal project, React, reusable components, Studio UI | Remotion |
+| Work/employer project (default) | HyperFrames |
 | Company above 3 employees and unwilling to buy a license | HyperFrames |
 | Want to write plain HTML/CSS/JS and reuse GSAP/Lottie/Three.js | HyperFrames |
 | Need Remotion-specific skills and ecosystem | Remotion + Remotion Skills |
@@ -28,7 +29,7 @@ How to choose and combine tools. Details and verified commands are on each page 
 | Motion | Declarative React/Vue UI motion, layout animation | Frame-accurate video timelines |
 | Theatre.js | Visually tuning keyframes | Production bundles that would include the AGPL Studio |
 | Lottie | Playing designer-made After Effects exports | Needing interactive state logic |
-| Rive | Interactive state-machine animation | Repository link unresolved; confirm runtime first |
+| Rive | Interactive state-machine animation | You only need a one-off animation (Lottie is simpler) |
 | Motion Canvas | Voice-synced vector explainers | Maths-heavy content (Manim) |
 | Manim | Mathematical animation | Non-Python stacks |
 

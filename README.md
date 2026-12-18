@@ -26,7 +26,7 @@ This is a reference repository: documentation, a verified registry, workflows an
 ## The 30 tools
 
 ### A. Video, Animation & Motion
-[Remotion](https://github.com/remotion-dev/remotion) · [HyperFrames](https://github.com/heygen-com/hyperframes) · [GSAP](https://github.com/greensock/GSAP) · [Motion Canvas](https://github.com/motion-canvas/motion-canvas) · [Theatre.js](https://github.com/theatre-js/theatre) · [Motion](https://github.com/motiondivision/motion) · [Lottie](https://github.com/airbnb/lottie-web) · Rive (repository link needs attention, see below) · [Manim](https://github.com/ManimCommunity/manim)
+[Remotion](https://github.com/remotion-dev/remotion) · [HyperFrames](https://github.com/heygen-com/hyperframes) · [GSAP](https://github.com/greensock/GSAP) · [Motion Canvas](https://github.com/motion-canvas/motion-canvas) · [Theatre.js](https://github.com/theatre-js/theatre) · [Motion](https://github.com/motiondivision/motion) · [Lottie](https://github.com/airbnb/lottie-web) · [Rive](https://github.com/rive-app/rive-wasm) · [Manim](https://github.com/ManimCommunity/manim)
 
 ### B. 3D & Visual Effects
 [Three.js](https://github.com/mrdoob/three.js) · [React Three Fiber](https://github.com/pmndrs/react-three-fiber) · [Blender MCP](https://github.com/ahujasid/blender-mcp) · [Postprocessing](https://github.com/pmndrs/postprocessing) · [ShaderGradient](https://github.com/ruucm/shadergradient) · [EffectCraft](https://github.com/storytold/effectcraft)
@@ -68,10 +68,10 @@ Full table with licenses and status: [TOOL_REGISTRY.md](TOOL_REGISTRY.md).
 
 ## Items needing attention
 
-- **Rive:** `github.com/rive-app/rive` is not publicly reachable. Official runtime repos such as `rive-app/rive-wasm` and `rive-app/rive-react` exist, but nothing has been substituted. Decide which to adopt.
+- **Rive:** the original `github.com/rive-app/rive` link was not publicly reachable; replaced (with owner approval) by the official runtimes `rive-app/rive-wasm` and `rive-app/rive-react`.
 - **Blender MCP:** the README now points to the renamed `mcp-for-blender` project; it also changed to GPL-3.0+ from v2.4.0.
 - **EffectCraft** is alpha; **OpenCut** is being rewritten.
-- **Remotion** needs a paid Company License for for-profit organizations above 3 employees.
+- **Remotion** needs a paid Company License for for-profit organizations above 3 employees. Default policy: HyperFrames for work projects, Remotion for personal ones.
 
 ## Licensing and attribution
 

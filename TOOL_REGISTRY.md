@@ -13,7 +13,7 @@ How the check was done: each repository's public README or official docs page wa
 | 5 | Theatre.js | Video, Animation & Motion | <https://github.com/theatre-js/theatre> | Apache-2.0 | OK | [page](tools/video-animation/theatre-js.md) |
 | 6 | Motion | Video, Animation & Motion | <https://github.com/motiondivision/motion> | MIT | OK | [page](tools/video-animation/motion.md) |
 | 7 | Lottie (lottie-web) | Video, Animation & Motion | <https://github.com/airbnb/lottie-web> | MIT | OK | [page](tools/video-animation/lottie-web.md) |
-| 8 | Rive | Video, Animation & Motion | <https://github.com/rive-app/rive> | MIT | Flagged | [page](tools/video-animation/rive.md) |
+| 8 | Rive | Video, Animation & Motion | <https://github.com/rive-app/rive-wasm> | MIT | Resolved | [page](tools/video-animation/rive.md) |
 | 9 | Manim (Community Edition) | Video, Animation & Motion | <https://github.com/ManimCommunity/manim> | MIT | OK | [page](tools/video-animation/manim.md) |
 | 10 | Three.js | 3D & Visual Effects | <https://github.com/mrdoob/three.js> | MIT | OK | [page](tools/3d-vfx/threejs.md) |
 | 11 | React Three Fiber | 3D & Visual Effects | <https://github.com/pmndrs/react-three-fiber> | MIT | OK | [page](tools/3d-vfx/react-three-fiber.md) |
@@ -38,7 +38,7 @@ How the check was done: each repository's public README or official docs page wa
 | 30 | FFmpeg | Video Editing & Export | <https://github.com/FFmpeg/FFmpeg> | LGPL-2.1+ mostly; some optional parts GPL | OK | [page](tools/video-export/ffmpeg.md) |
 
 ## Flags that need a human decision
-- **8. Rive**: URL FLAG: `github.com/rive-app/rive` is NOT publicly reachable (git ls-remote asks for credentials, which GitHub does for repositories that do not exist or are private). Not verified.
+- **8. Rive**: URL REPLACED (owner-approved 2026-12-18): the originally listed `github.com/rive-app/rive` is not publicly reachable (git ls-remote asks for credentials, as GitHub does for missing or private repos). Official public runtime repos confirmed to exist: `rive-app/rive-wasm` (web, listed here) and `rive-app/rive-react` (React). Their README/license were not read; the MIT license comes from Rive's runtime docs.
 - **12. Blender MCP**: Verified exists. RENAME FLAG: README now points to `ahujasid/mcp-for-blender` and the package name `mcp-for-blender`. The listed URL still resolves, but treat the new name as canonical for installs.
 - **15. EffectCraft**: Verified exists. MATURITY FLAG: README calls it alpha, not yet recommended for production client work.
 - **29. OpenCut**: Verified exists. MATURITY FLAG: README says the project is being rewritten; the previous version `opencut-classic` is what to use today; outside contributions not accepted yet.

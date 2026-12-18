@@ -12,7 +12,7 @@
 | Last checked | 2026-12-18 |
 
 ## License notes
-Free for individuals, for-profit organizations with up to 3 employees, non-profits, and evaluation. Larger for-profit organizations need a paid Company License (pricing: remotion.pro). Read LICENSE.md before any commercial client work.
+DEFAULT POLICY: use HyperFrames for work/employer projects; use Remotion for personal projects. Free for individuals, for-profit organizations with up to 3 employees, non-profits, and evaluation. Larger for-profit organizations need a paid Company License (pricing: remotion.pro). Read LICENSE.md before any commercial client work.
 
 ## Requirements and compatibility
 Node.js (version not stated on the repo page; check the docs). Rendering uses a headless browser and FFmpeg that Remotion manages.

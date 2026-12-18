@@ -20,8 +20,8 @@ Do not wait for the user to name a library. Choose, then say what you chose.
 
 | Request | Start with |
 |---|---|
-| Programmatic video (React) | Remotion |
-| HTML-based video scenes | HyperFrames |
+| Programmatic video (React), personal projects | Remotion |
+| Programmatic video for work/employer projects, or HTML-based scenes | HyperFrames |
 | Advanced timeline animation | GSAP |
 | Explainer animation | Motion Canvas (code-driven vector) or Manim (maths/education) |
 | Interactive 3D website | Three.js, or React Three Fiber in a React app |
@@ -30,7 +30,7 @@ Do not wait for the user to name a library. Choose, then say what you chose.
 | Animated gradient backdrop | ShaderGradient |
 | Interactive UI animation | Motion (React/Vue/JS) or GSAP |
 | Designer-authored vector animation | Lottie |
-| Interactive state-machine animation | Rive (see flag in registry) |
+| Interactive state-machine animation | Rive (`rive-wasm` for web, `rive-react` for React) |
 | Visual keyframe tweaking | Theatre.js (Studio is AGPL, dev only) |
 | AI image workflows | ComfyUI |
 | Background removal | rembg |
@@ -48,6 +48,8 @@ Do not wait for the user to name a library. Choose, then say what you chose.
 A full video pipeline might use Remotion (composition) + GSAP (timelines) + Three.js (3D scene) + Lottie (vector motion) + Kokoro (voiceover) + whisper.cpp (captions) + FFmpeg (export). That is an example, not a template. A 15-second text-reveal clip needs Remotion or HyperFrames and nothing else. Never force every library into every project.
 
 Pick one video engine per project (Remotion **or** HyperFrames, not both) unless the user asks for a comparison.
+
+**Owner policy (2026-12-18):** the owner works solo on personal projects and some work for an employer. Default to **HyperFrames** for any work/employer project, because Remotion needs a paid Company License for for-profit organizations above 3 employees. Remotion is fine for personal projects. If a work project clearly belongs to a company of 3 or fewer people, or a license is already held, Remotion is allowed; say which case applies.
 
 ## 4. Installation and dependency rules
 
@@ -77,7 +79,7 @@ Use design-audit skills (Impeccable, Taste Skill, Hallmark, unslop, Meng To Skil
 ## 7. Verification rules (do not invent)
 
 - Do not invent APIs, flags, versions, install commands or capabilities. If it is not in the tool page or the official docs, check the docs or say it is unverified.
-- Registry entries marked FLAG need attention before use: Rive's listed repository is not reachable; Blender MCP has been renamed `mcp-for-blender`; EffectCraft is alpha; OpenCut is mid-rewrite.
+- Registry entries marked FLAG need attention before use: the original Rive repository link was unreachable and has been replaced by `rive-wasm` / `rive-react`; Blender MCP has been renamed `mcp-for-blender`; EffectCraft is alpha; OpenCut is mid-rewrite.
 - If a repository URL is wrong or gone, flag it and investigate the official replacement. Do not silently substitute.
 
 ## 8. Maintaining this repository
