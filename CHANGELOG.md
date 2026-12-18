@@ -1,0 +1,8 @@
+# Changelog
+
+## 2026-12-18
+- Initial creation of the toolkit.
+- Registry of 30 tools checked against upstream READMEs/docs (snapshots dated 2026-10-25 to 2026-12-16).
+- Flags raised: `rive-app/rive` not publicly reachable (not substituted); Blender MCP renamed to `mcp-for-blender` and GPL-3.0+ from v2.4.0; EffectCraft alpha; OpenCut rewrite in progress.
+- Added CLAUDE.md, installation, usage and workflow guides, 8 workflow folders, templates and examples.
+- Templates are untested snapshots.

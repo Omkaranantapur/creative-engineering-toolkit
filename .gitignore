@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+mcp.local.json
+
+# Dependencies and builds
+node_modules/
+.venv/
+venv/
+__pycache__/
+dist/
+out/
+build/
+
+# Media outputs and caches
+*.mp4
+*.mov
+*.wav
+*.blend1
+.DS_Store
