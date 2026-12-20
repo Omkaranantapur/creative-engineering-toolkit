@@ -72,7 +72,8 @@ Full table with licenses and status: [TOOL_REGISTRY.md](TOOL_REGISTRY.md).
 A free, static site in `docs/` for storing your video, motion and web references: thumbnails, YouTube timestamps, "what to copy" notes, search and tags, and a **Copy prompt** button that turns a reference into a ready brief for Claude.
 
 - Live (after enabling GitHub Pages, source: `main` branch, `/docs` folder): <https://omkaranantapur.github.io/creative-engineering-toolkit/>
-- Saved references live in `docs/data/references.json`. New entries are added in the browser (stored locally), then handed to Claude with **Copy JSON** so they are committed to the repo.
+- Saved references live in `docs/data/references.json`. Click **Connect GitHub** once (a fine-grained token limited to this repo, Contents read/write) and every new reference is committed automatically. Without a token, entries stay in the browser and can be handed to Claude with **Copy JSON**.
+- Installable as an app: open the site in Chrome/Edge and choose Install, or on a phone use Share / menu, then Add to Home Screen.
 - The site is public if the repository is public: store links and notes only, no secrets or private client material.
 
 ## Items needing attention

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-20
+- Reference Library: Connect GitHub (fine-grained token) saves, edits and deletes references directly in `docs/data/references.json`; installable web app (manifest, icons, service worker).
 - Added the Reference Library site (`docs/`): static, no dependencies, data in `docs/data/references.json`. Added a reference-library section to `CLAUDE.md`.
 
 ## 2026-12-18 (update)

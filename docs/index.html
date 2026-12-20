@@ -6,6 +6,10 @@
 <title>Reference Library</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12100e">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 </head>
 <body>
 <header class="top">
@@ -16,6 +20,7 @@
     </div>
     <div class="actions">
       <button id="btn-add" class="btn primary">+ Add reference</button>
+      <button id="btn-sync" class="btn" type="button">Connect GitHub</button>
       <button id="btn-export" class="btn">Export JSON</button>
       <label class="btn" for="file-import">Import JSON</label>
       <input id="file-import" type="file" accept="application/json" hidden>
@@ -35,14 +40,15 @@
   <div id="empty" class="empty" hidden>
     <h2>No references yet</h2>
     <p>Add a link with <strong>+ Add reference</strong>. Paste a YouTube link with a timestamp, say what you like about it, and use <strong>Copy prompt</strong> to hand it to Claude.</p>
-    <p class="muted">References you add here live in this browser until you save them to the repository (see “How saving works”).</p>
+    <p class="muted">Connect GitHub (top right) so references are saved permanently, or they stay in this browser only.</p>
   </div>
 
   <details class="howto">
     <summary>How saving works</summary>
     <ol>
-      <li>Adding a reference here stores it in <strong>this browser only</strong> (marked “Local”).</li>
-      <li>To keep it permanently and across devices, click <strong>Copy JSON</strong> on the card (or <strong>Export JSON</strong> for everything) and tell Claude: “add these to my reference library”, then paste. Claude commits it to <code>docs/data/references.json</code>.</li>
+      <li>Click <strong>Connect GitHub</strong> once. After that every reference you add is saved to the repository automatically.</li>
+      <li>Without connecting, a reference is stored in <strong>this browser only</strong> (marked “Local”).</li>
+      <li>Alternatively, click <strong>Copy JSON</strong> and tell Claude: “add this to my reference library”, then paste.</li>
       <li>Once saved in the repository, Claude can read it in any future project: “recreate the style of reference ref-003”.</li>
     </ol>
     <p class="muted">This site is public if the repository is public. Store links and notes only; never put passwords, keys or private client material here.</p>
@@ -88,7 +94,30 @@
     </label>
     <div class="dlg-actions">
       <button type="button" id="dlg-cancel" class="btn">Cancel</button>
-      <button type="submit" class="btn primary">Save locally</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-sync">
+  <form id="sync-form" method="dialog" autocomplete="off">
+    <h2>Save to GitHub</h2>
+    <p id="sync-state" class="muted"></p>
+    <p>Connect once and every reference you add is saved permanently to your repository, on any device where you connect.</p>
+    <ol class="steps">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub: new fine-grained token</a>.</li>
+      <li>Repository access: <strong>Only select repositories</strong> &rarr; <code>creative-engineering-toolkit</code>.</li>
+      <li>Permissions &rarr; Repository &rarr; <strong>Contents: Read and write</strong>. Nothing else.</li>
+      <li>Set an expiry (e.g. 1 year), generate, and paste the token below.</li>
+    </ol>
+    <label>Token
+      <input id="sync-token" type="password" placeholder="github_pat_…" autocomplete="off">
+    </label>
+    <p class="muted">The token is kept only in this browser and is sent only to api.github.com. Never share it. Anyone with it can edit that one repository, so revoke it on GitHub if a device is lost.</p>
+    <div class="dlg-actions">
+      <button type="button" id="sync-disconnect" class="btn danger">Disconnect</button>
+      <button type="button" id="sync-close" class="btn">Close</button>
+      <button type="submit" class="btn primary">Connect</button>
     </div>
   </form>
 </dialog>

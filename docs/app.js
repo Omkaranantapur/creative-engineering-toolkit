@@ -21,6 +21,50 @@
     catch (e) { toast('Could not save in this browser. Use Export JSON to keep your data.'); }
   }
 
+  /* ---------- GitHub sync (optional, needs a fine-grained token) ---------- */
+  const GH = { owner: 'Omkaranantapur', repo: 'creative-engineering-toolkit', path: 'docs/data/references.json', branch: 'main' };
+  const TOKEN_KEY = 'cet-gh-token-v1';
+  function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function setToken(t) { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); return true; } catch (e) { return false; } }
+  function contentsUrl() { return 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo + '/contents/' + GH.path; }
+  async function gh(method, url, body) {
+    const res = await fetch(url, {
+      method,
+      headers: { Authorization: 'Bearer ' + getToken(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!res.ok) { const err = new Error('GitHub ' + res.status); err.status = res.status; throw err; }
+    return res.json();
+  }
+  function decodeB64(b64) { const bin = atob(b64.replace(/\s/g, '')); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); }
+  function encodeB64(text) { const bytes = new TextEncoder().encode(text); let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); }); return btoa(bin); }
+  async function ghRead() {
+    const j = await gh('GET', contentsUrl() + '?ref=' + encodeURIComponent(GH.branch) + '&_=' + Date.now());
+    return { data: JSON.parse(decodeB64(j.content)), sha: j.sha };
+  }
+  // Applies mutator(refsArray) -> newArray on the latest file and commits it. Retries once on conflict.
+  async function ghWrite(mutator, message) {
+    for (let attempt = 0; ; attempt++) {
+      const { data, sha } = await ghRead();
+      const next = { version: 1, references: mutator(Array.isArray(data.references) ? data.references : []) };
+      try {
+        await gh('PUT', contentsUrl(), { message, content: encodeB64(JSON.stringify(next, null, 2) + '\n'), sha, branch: GH.branch });
+        return next.references;
+      } catch (e) { if (attempt === 0 && (e.status === 409 || e.status === 422)) continue; throw e; }
+    }
+  }
+  function nextRefId(list) {
+    const max = list.reduce((m, r) => { const x = /^ref-(\d+)$/.exec(r.id || ''); return x ? Math.max(m, +x[1]) : m; }, 0);
+    return 'ref-' + String(max + 1).padStart(3, '0');
+  }
+  function repoRecord(r) { const o = exportShape(r); return o; }
+  function ghErrorMessage(e) {
+    if (e.status === 401) return 'GitHub rejected the token (expired or wrong). Reconnect in Sync.';
+    if (e.status === 403 || e.status === 404) return 'Token cannot write to the repository. It needs Contents: read and write on this repo.';
+    return 'Could not reach GitHub (' + (e.message || 'network') + ').';
+  }
+  function syncLabel() { return getToken() ? 'GitHub: connected' : 'Connect GitHub'; }
+
   /* ---------- helpers ---------- */
   function safeUrl(u) {
     try { const x = new URL(String(u).trim()); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : null; }
@@ -177,9 +221,11 @@
     const row = el('div', { class: 'row' },
       el('button', { class: 'btn small primary', type: 'button', text: 'Copy prompt', onclick: () => copy(buildPrompt(r), 'Prompt copied. Paste it to Claude and fill the brackets.') }),
       el('button', { class: 'btn small', type: 'button', text: 'Copy JSON', onclick: () => { const o = exportShape(r); if (r._local) delete o.id; copy(JSON.stringify(o, null, 2), 'JSON copied. Send it to Claude to save it in the repo.'); } }));
-    if (r._local) {
+    const connected = !!getToken();
+    if (r._local && connected) row.append(el('button', { class: 'btn small', type: 'button', text: 'Sync to GitHub', onclick: () => syncLocal(r) }));
+    if (r._local || connected) {
       row.append(el('button', { class: 'btn small', type: 'button', text: 'Edit', onclick: () => openDialog(r) }));
-      row.append(el('button', { class: 'btn small danger', type: 'button', text: 'Delete', onclick: () => { if (confirm('Delete "' + r.title + '" from this browser?')) { state.local = state.local.filter((x) => x.id !== r.id); saveLocal(); render(); } } }));
+      row.append(el('button', { class: 'btn small danger', type: 'button', text: 'Delete', onclick: () => removeRef(r) }));
     }
     body.append(row);
     return el('article', { class: 'card' }, thumb, body);
@@ -209,21 +255,75 @@
   }
   $('#btn-add').addEventListener('click', () => openDialog(null));
   $('#dlg-cancel').addEventListener('click', () => dlg.close());
-  form.addEventListener('submit', (e) => {
+  async function syncLocal(r) {
+    try {
+      let newId = '';
+      const list = await ghWrite((refs) => { newId = nextRefId(refs); return [...refs, { ...repoRecord(r), id: newId }]; }, 'Add reference: ' + r.title);
+      state.repo = list.map(sanitize).filter(Boolean).map((x, i) => ({ ...x, id: list[i].id }));
+      state.local = state.local.filter((x) => x.id !== r.id); saveLocal(); render(); toast('Saved to GitHub as ' + newId + '.');
+    } catch (e) { toast(ghErrorMessage(e)); }
+  }
+  async function removeRef(r) {
+    if (!confirm('Delete "' + r.title + '"' + (r._local ? ' from this browser?' : ' from GitHub? This commits the removal.'))) return;
+    if (r._local) { state.local = state.local.filter((x) => x.id !== r.id); saveLocal(); render(); return; }
+    try {
+      const list = await ghWrite((refs) => refs.filter((x) => x.id !== r.id), 'Remove reference: ' + r.title);
+      state.repo = list.map((x) => ({ ...sanitize(x), id: x.id })); render(); toast('Deleted from GitHub.');
+    } catch (e) { toast(ghErrorMessage(e)); }
+  }
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const rec = sanitize({
       url: form.url.value, title: form.title.value, type: form.type.value, tags: form.tags.value,
       timestamps: form.timestamps.value, copy: form.copy.value, avoid: form.avoid.value, notes: form.notes.value
     });
     if (!rec) { toast('Enter a valid http(s) link and a title.'); return; }
-    if (state.editingId) {
+    const editingLocal = state.editingId && state.local.some((x) => x.id === state.editingId);
+    const editingRepo = state.editingId && !editingLocal;
+    const submitBtn = form.querySelector('button[type=submit]');
+    if (editingLocal) {
       const i = state.local.findIndex((x) => x.id === state.editingId);
-      if (i >= 0) state.local[i] = { ...state.local[i], ...rec, id: state.editingId };
-    } else {
-      rec.id = 'local-' + Date.now().toString(36);
-      state.local.unshift(rec);
+      state.local[i] = { ...state.local[i], ...rec, id: state.editingId };
+      saveLocal(); dlg.close(); render(); toast('Updated in this browser.'); return;
     }
-    saveLocal(); dlg.close(); render(); toast('Saved in this browser. Use Copy JSON to keep it in the repository.');
+    if (getToken()) {
+      submitBtn.disabled = true; submitBtn.textContent = 'Saving to GitHub…';
+      try {
+        let savedId = state.editingId || '';
+        const list = await ghWrite((refs) => {
+          if (editingRepo) return refs.map((x) => (x.id === state.editingId ? { ...rec, id: state.editingId, added: x.added || rec.added } : x));
+          savedId = nextRefId(refs); return [...refs, { ...rec, id: savedId }];
+        }, (editingRepo ? 'Update reference: ' : 'Add reference: ') + rec.title);
+        state.repo = list.map((x) => ({ ...sanitize(x), id: x.id }));
+        dlg.close(); render(); toast('Saved to GitHub as ' + savedId + '. It is stored permanently.');
+      } catch (err) {
+        if (!editingRepo) { rec.id = 'local-' + Date.now().toString(36); state.local.unshift(rec); saveLocal(); dlg.close(); render(); toast(ghErrorMessage(err) + ' Kept locally for now.'); }
+        else toast(ghErrorMessage(err));
+      } finally { submitBtn.disabled = false; submitBtn.textContent = 'Save'; }
+      return;
+    }
+    rec.id = 'local-' + Date.now().toString(36);
+    state.local.unshift(rec);
+    saveLocal(); dlg.close(); render(); toast('Saved in this browser only. Connect GitHub (Sync) to store permanently.');
+  });
+
+  /* ---------- sync dialog ---------- */
+  const sdlg = $('#dlg-sync');
+  function refreshSyncUi() {
+    $('#btn-sync').textContent = syncLabel();
+    $('#btn-sync').classList.toggle('connected', !!getToken());
+    $('#sync-state').textContent = getToken() ? 'Connected. New references are saved straight to GitHub.' : 'Not connected. References are only kept in this browser.';
+    $('#sync-disconnect').hidden = !getToken();
+  }
+  $('#btn-sync').addEventListener('click', () => { refreshSyncUi(); sdlg.showModal(); });
+  $('#sync-close').addEventListener('click', () => sdlg.close());
+  $('#sync-disconnect').addEventListener('click', () => { setToken(''); refreshSyncUi(); render(); toast('Disconnected. Token removed from this browser.'); });
+  $('#sync-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = $('#sync-token'); const t = input.value.trim(); if (!t) return;
+    setToken(t); input.value = '';
+    try { const { data } = await ghRead(); state.repo = (data.references || []).map((x) => ({ ...sanitize(x), id: x.id })).filter((x) => x.url); refreshSyncUi(); render(); toast('Connected. Test write happens when you save your next reference.'); }
+    catch (err) { setToken(''); refreshSyncUi(); toast(ghErrorMessage(err)); }
   });
 
   /* ---------- export / import ---------- */
@@ -254,10 +354,15 @@
   /* ---------- boot ---------- */
   async function boot() {
     state.local = loadLocal().map((r) => sanitize(r) && { ...sanitize(r), id: r.id || 'local-' + Math.random().toString(36).slice(2) }).filter(Boolean);
+    refreshSyncUi();
     try {
-      const res = await fetch('data/references.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(res.status);
-      const j = await res.json();
+      let j;
+      if (getToken()) { try { j = (await ghRead()).data; } catch (e) { j = null; } }
+      if (!j) {
+        const res = await fetch('data/references.json?_=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(res.status);
+        j = await res.json();
+      }
       state.repo = (j.references || []).map(sanitize).filter(Boolean).map((r, i) => ({ ...r, id: r.id || 'ref-' + String(i + 1).padStart(3, '0') }));
     } catch (e) {
       state.loadError = 'Could not load saved references (open this page through its web address, not as a file).';
@@ -265,4 +370,5 @@
     render();
   }
   boot();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
