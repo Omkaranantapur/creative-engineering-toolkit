@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference Library</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <p class="eyebrow">Creative Engineering Toolkit</p>
+      <h1>Reference Library</h1>
+    </div>
+    <div class="actions">
+      <button id="btn-add" class="btn primary">+ Add reference</button>
+      <button id="btn-export" class="btn">Export JSON</button>
+      <label class="btn" for="file-import">Import JSON</label>
+      <input id="file-import" type="file" accept="application/json" hidden>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="filters" aria-label="Filters">
+    <input id="q" type="search" placeholder="Search title, notes, tags, what to copy…" autocomplete="off">
+    <div id="types" class="chips" role="group" aria-label="Type"></div>
+    <div id="tags" class="chips" role="group" aria-label="Tags"></div>
+  </section>
+
+  <p id="status" class="status" aria-live="polite"></p>
+  <section id="grid" class="grid" aria-label="References"></section>
+  <div id="empty" class="empty" hidden>
+    <h2>No references yet</h2>
+    <p>Add a link with <strong>+ Add reference</strong>. Paste a YouTube link with a timestamp, say what you like about it, and use <strong>Copy prompt</strong> to hand it to Claude.</p>
+    <p class="muted">References you add here live in this browser until you save them to the repository (see “How saving works”).</p>
+  </div>
+
+  <details class="howto">
+    <summary>How saving works</summary>
+    <ol>
+      <li>Adding a reference here stores it in <strong>this browser only</strong> (marked “Local”).</li>
+      <li>To keep it permanently and across devices, click <strong>Copy JSON</strong> on the card (or <strong>Export JSON</strong> for everything) and tell Claude: “add these to my reference library”, then paste. Claude commits it to <code>docs/data/references.json</code>.</li>
+      <li>Once saved in the repository, Claude can read it in any future project: “recreate the style of reference ref-003”.</li>
+    </ol>
+    <p class="muted">This site is public if the repository is public. Store links and notes only; never put passwords, keys or private client material here.</p>
+  </details>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog" autocomplete="off">
+    <h2 id="dlg-title">Add reference</h2>
+    <label>Link (URL)
+      <input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=…&t=12s">
+    </label>
+    <label>Title
+      <input name="title" required maxlength="120" placeholder="Short name you will recognise">
+    </label>
+    <div class="two">
+      <label>Type
+        <select name="type">
+          <option value="video">Video</option>
+          <option value="motion">Motion graphic</option>
+          <option value="website">Website</option>
+          <option value="3d">3D / WebGL</option>
+          <option value="image">Image / poster</option>
+          <option value="tool">Tool / library</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Tags (comma separated)
+        <input name="tags" placeholder="kinetic-type, dark, minimal">
+      </label>
+    </div>
+    <label>Timestamps (one per line: <code>0:12 what happens</code>)
+      <textarea name="timestamps" rows="3" placeholder="0:03 title slides in letter by letter&#10;0:12 zoom into the card"></textarea>
+    </label>
+    <label>What to copy (pacing, typography, transitions, colours…)
+      <textarea name="copy" rows="3"></textarea>
+    </label>
+    <label>What to avoid
+      <textarea name="avoid" rows="2"></textarea>
+    </label>
+    <label>Notes
+      <textarea name="notes" rows="2"></textarea>
+    </label>
+    <div class="dlg-actions">
+      <button type="button" id="dlg-cancel" class="btn">Cancel</button>
+      <button type="submit" class="btn primary">Save locally</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

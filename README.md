@@ -12,6 +12,7 @@ This is a reference repository: documentation, a verified registry, workflows an
 - [The 30 tools](#the-30-tools)
 - [Documents](#documents)
 - [How to use it with Claude](#how-to-use-it-with-claude)
+- [Reference Library](#reference-library)
 - [Items needing attention](#items-needing-attention)
 - [Licensing and attribution](#licensing-and-attribution)
 - [Repository layout](#repository-layout)
@@ -65,6 +66,14 @@ Full table with licenses and status: [TOOL_REGISTRY.md](TOOL_REGISTRY.md).
 1. Connect this repository to the project session (or add it as a repo in your workspace).
 2. Ask for the project as usual. Claude reads `CLAUDE.md` and the registry, picks the smallest suitable stack, tells you what it chose, then builds and tests.
 3. Tell Claude if you want a specific tool; that overrides automatic selection.
+
+## Reference Library
+
+A free, static site in `docs/` for storing your video, motion and web references: thumbnails, YouTube timestamps, "what to copy" notes, search and tags, and a **Copy prompt** button that turns a reference into a ready brief for Claude.
+
+- Live (after enabling GitHub Pages, source: `main` branch, `/docs` folder): <https://omkaranantapur.github.io/creative-engineering-toolkit/>
+- Saved references live in `docs/data/references.json`. New entries are added in the browser (stored locally), then handed to Claude with **Copy JSON** so they are committed to the repo.
+- The site is public if the repository is public: store links and notes only, no secrets or private client material.
 
 ## Items needing attention
 

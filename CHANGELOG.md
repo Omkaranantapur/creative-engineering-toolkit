@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20
+- Added the Reference Library site (`docs/`): static, no dependencies, data in `docs/data/references.json`. Added a reference-library section to `CLAUDE.md`.
+
 ## 2026-12-18 (update)
 - Rive: replaced unreachable `rive-app/rive` with official runtimes `rive-app/rive-wasm` (web) and `rive-app/rive-react`, per owner decision. Their READMEs were not read.
 - Owner policy: HyperFrames is the default video engine for work/employer projects; Remotion for personal projects (Remotion license threshold).

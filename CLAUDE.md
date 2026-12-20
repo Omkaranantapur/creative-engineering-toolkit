@@ -16,6 +16,15 @@ If this toolkit is not available in the current workspace, say so. Do not preten
 
 Do not wait for the user to name a library. Choose, then say what you chose.
 
+## 1a. Reference library
+
+The owner keeps visual references (videos, motion graphics, sites) in `docs/data/references.json`, browsable on the Reference Library site (`docs/`, served by GitHub Pages). Each entry has an `id` (e.g. `ref-003`), `url`, `type`, `tags`, `timestamps` (moments to study), `copy` (what to imitate) and `avoid`.
+
+- When the user mentions a reference id, a tag, or "my references", read that file first and use the matching entries as the style brief.
+- Recreate **style, pacing and motion only**. Never reuse a reference's logos, footage, music, voiceover or unique artwork.
+- Claude cannot watch YouTube links. Work from the entry's timestamps and notes, plus any clip or screenshots the user attaches.
+- To add references: the user pastes JSON from the site's **Copy JSON** / **Export JSON**. Validate it, assign the next free `ref-NNN` ids, append to `references.json`, update `CHANGELOG.md`, and commit. Never delete existing entries unless asked.
+
 ## 2. Automatic tool selection (starting points, not rigid rules)
 
 | Request | Start with |
@@ -92,6 +101,7 @@ Use design-audit skills (Impeccable, Taste Skill, Hallmark, unslop, Meng To Skil
 
 ```
 README.md              overview and table of contents
+docs/                  Reference Library site (GitHub Pages) + data/references.json
 TOOL_REGISTRY.md       all 30 tools, licenses, flags
 INSTALLATION_GUIDE.md  system requirements and per-tool setup
 USAGE_GUIDE.md         tool selection, combinations, recipes
