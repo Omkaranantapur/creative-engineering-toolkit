@@ -194,6 +194,48 @@
       "avoid": "Do not reuse its imagery or photos; skip the player's play button.",
       "notes": "Full nine-point breakdown in references/ref-005.md.",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-006",
+      "title": "Grey map, country highlight, typed name, map to news",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-006.md",
+      "type": "motion",
+      "tags": [
+        "map",
+        "zoom",
+        "highlight",
+        "labels",
+        "text-animation",
+        "typewriter",
+        "transitions",
+        "news"
+      ],
+      "timestamps": [
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Country fills with coral"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "Name types out"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "Screen flash into news"
+        },
+        {
+          "t": "0:07",
+          "s": 7,
+          "note": "Second news card"
+        }
+      ],
+      "copy": "Grey relief map with one coral country, smooth eased zoom, typed cream capitals, screen-switch-on transition into a rounded news card.",
+      "avoid": "Do not reuse the news footage, logo or ticker.",
+      "notes": "Full nine-point breakdown in references/ref-006.md.",
+      "added": "2026-12-24"
     }
   ]
 }

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-24
+- Added ref-006: grey map, country highlight, typed name, map to news.
 - Checklist: every reference video gets the same frame-by-frame method.
 - Added ref-005: satellite zoom, region highlight, name tag, photo sheet.
 - Added ref-004 (map split into districts, donuts and people) with `references/ref-004.md`.
