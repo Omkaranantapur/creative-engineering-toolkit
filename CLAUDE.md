@@ -20,7 +20,8 @@ Do not wait for the user to name a library. Choose, then say what you chose.
 
 The owner keeps visual references (videos, motion graphics, sites) in `docs/data/references.json`, browsable on the Reference Library site (`docs/`, served by GitHub Pages). Each entry has an `id` (e.g. `ref-003`), `url`, `type`, `tags`, `timestamps` (moments to study), `copy` (what to imitate) and `avoid`.
 
-- When the request starts with a shortcut word (`podcast`, `talking`, `typo`, `motion`, `animated`, `maps`, `charts`), or with `add` or `new shortcut`, follow `references/SHORTCUTS.md`.
+- When the request starts with any word listed in `references/SHORTCUTS.md` (such as `podcast` or `magnifier`), or with `add` or `new shortcut`, follow that file.
+- Whenever a reference or style is added, renamed or removed, update its shortcut and rebuild and send `references/LOOKUP.pdf`, as that file describes. Do this without being asked.
 - When the user mentions a reference id, a tag, or "my references", read that file first and use the matching entries as the style brief.
 - If `references/<id>.md` exists, read it too: it holds the measured palette, timing and motion rules. The owner's brief comes first; references guide style, they are not templates to copy.
 - When the owner sends a reference video, analyse it against all nine points in `references/CHECKLIST.md`, then save it as a new reference.

@@ -14,22 +14,40 @@ One word that loads a whole style. The owner types it after the skill name, with
 | `maps` | map, globe | `map` | Map and globe moves |
 | `charts` | graph, data | `data-viz` | Charts and figures |
 
+## Single references
+
+Each reference also has its own word: `/creative-toolkit magnifier` + the brief loads just that one. The owner can rename any of these.
+
+| Word | Reference |
+|---|---|
+| `red-world` | ref-001 |
+| `magnifier` | ref-002 |
+| `season-globe` | ref-003 |
+| `map-split` | ref-004 |
+| `photo-sheet` | ref-005 |
+| `typed-map` | ref-006 |
+| `street-zoom` | ref-007 |
+| `map-spread` | ref-008 |
+| `ceiling-chart` | ref-009 |
+
 ## Using a shortcut
 
-1. Find the entries in `docs/data/references.json` with that tag, then read each `references/<id>.md`.
+1. For a single-reference word, read only that reference. For a style word, find the entries in `docs/data/references.json` with that tag, then read each `references/<id>.md`.
 2. The brief comes first. Take pacing, type, colour logic and motion from the references; do not copy any one of them.
 3. If the owner also names an id or keyword (`podcast ref-012`), that reference leads and the others support it.
 4. Shortcuts combine: `talking typo` means a talking head with typography-led text.
 5. If no reference has the tag yet, say so and ask for one, or offer to go ahead on the brief alone. Never imply a style was loaded when it was not.
 
-## Adding a reference
+## Every time something new is added
 
-`/creative-toolkit add podcast` + the video, an optional keyword, and what the owner likes about it.
+The owner asked (2026-12-24) for this to happen automatically, without being asked again.
 
-1. Analyse it with [CHECKLIST.md](CHECKLIST.md) and give it the next free id.
-2. Put the shortcut's tag first in `tags`, then the owner's keyword (lowercase, hyphenated), then descriptive tags.
-3. Several videos sent under one shortcut all get that tag, and each gets its own id.
+1. Analyse a new video with [CHECKLIST.md](CHECKLIST.md) and give it the next free id. Add it to `docs/data/references.json`, with the style's tag first in `tags`.
+2. Add its own word under "Single references". Use the owner's keyword; if they gave none, choose a short one and tell them.
+3. If it fits no existing style, add a style row in the first table, with a tag no other row uses.
+4. Run `python3 scripts/build_lookup.py`, look at the pages, and send the owner the new `references/LOOKUP.pdf`.
+5. Update `CHANGELOG.md`, push to `main`, and tell the owner the new words.
 
-## Adding a shortcut
+The owner can type `/creative-toolkit add podcast` + the video, an optional keyword and what they like, or just send the video. If the style is unclear, pick the closest and say which. Several videos at once each get their own id and word.
 
-`/creative-toolkit new shortcut <word>` + what it means. Add a row above with a tag no other row uses.
+`/creative-toolkit new shortcut <word>` + what it means adds a style row; then do steps 4 and 5.

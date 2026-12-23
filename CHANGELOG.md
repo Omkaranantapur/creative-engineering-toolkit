@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-24
+- Every reference now has its own shortcut word. Added `scripts/build_lookup.py`, which builds `references/LOOKUP.pdf`; both are updated with every addition.
 - Added `references/SHORTCUTS.md`: one-word style shortcuts, and `add` for new references. Tagged ref-005 to ref-009 `motion-graphics` so `motion` finds all nine.
 - Added ref-009: area chart under a ceiling line, then stepped line.
 - Added ref-008: world map spread, typed counter, zoom back to one country.
