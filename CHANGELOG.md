@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-24
+- Added ref-003 (globe map animation: eased rotation, route draw-on, season colour swap) with `references/ref-003.md`.
 - Added ref-002 (magnifier reveal: fisheye lens, halftone grain, minimal palette) with `references/ref-002.md`.
 - Added ref-001 (red rotating-world title sequence) with a style breakdown in `references/ref-001.md`; `CLAUDE.md` now points to these files.
 

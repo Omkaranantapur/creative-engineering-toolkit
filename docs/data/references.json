@@ -71,6 +71,42 @@
       "avoid": "Vox watermark, the wording, chart, cut-out figure and artwork",
       "notes": "4.13s clip, silent, not stored in the repo",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-003",
+      "title": "Globe map animation with season swap",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-003.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "map",
+        "globe",
+        "route-animation",
+        "data-viz",
+        "halftone",
+        "transitions"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "hard cut to globe, turn and fast push-in with long ease-out; dashed route draws"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "turn to Americas, season colours flip, labels roll from behind the globe"
+        },
+        {
+          "t": "0:05",
+          "s": 5,
+          "note": "second route draws down the coast"
+        }
+      ],
+      "copy": "Map animation: flat textured globe, eased rotation and push-in, dashed route draw-on, meaningful warm/cold colour swap. Full breakdown in references/ref-003.md",
+      "avoid": "Vox branding, wording, textures, artwork, audio; recording cursor and button",
+      "notes": "9.11s screen recording, not stored in the repo",
+      "added": "2026-12-24"
     }
   ]
 }
