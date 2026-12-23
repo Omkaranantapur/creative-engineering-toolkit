@@ -1,4 +1,40 @@
 {
   "version": 1,
-  "references": []
+  "references": [
+    {
+      "id": "ref-001",
+      "title": "Red rotating-world title sequence",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-001.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "transitions",
+        "text-animation",
+        "flat-design",
+        "two-colour",
+        "title-sequence"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "slow tilt wind-up, then a fast spin that swaps the two colour fields (0.8-1.1s)"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "line becomes stairs, silhouette appears, title letters stretch in"
+        },
+        {
+          "t": "0:03",
+          "s": 3,
+          "note": "staircase splits open into the next scene"
+        }
+      ],
+      "copy": "Overall motion graphics, use of the colour palette (crimson and blush pink with one late blue accent), smooth slow-fast-settle motion. Full breakdown in references/ref-001.md",
+      "avoid": "TVING logo and wordmark, the original characters, artwork, lettering and music",
+      "notes": "3.27s clip, not stored in the repo",
+      "added": "2026-12-24"
+    }
+  ]
 }

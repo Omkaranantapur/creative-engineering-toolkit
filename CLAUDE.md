@@ -21,6 +21,7 @@ Do not wait for the user to name a library. Choose, then say what you chose.
 The owner keeps visual references (videos, motion graphics, sites) in `docs/data/references.json`, browsable on the Reference Library site (`docs/`, served by GitHub Pages). Each entry has an `id` (e.g. `ref-003`), `url`, `type`, `tags`, `timestamps` (moments to study), `copy` (what to imitate) and `avoid`.
 
 - When the user mentions a reference id, a tag, or "my references", read that file first and use the matching entries as the style brief.
+- If `references/<id>.md` exists, read it too: it holds the measured palette, timing and motion rules. The owner's brief comes first; references guide style, they are not templates to copy.
 - Recreate **style, pacing and motion only**. Never reuse a reference's logos, footage, music, voiceover or unique artwork.
 - Claude cannot watch YouTube links. Work from the entry's timestamps and notes, plus any clip or screenshots the user attaches.
 - The site can save directly to `references.json` when the owner has connected a GitHub token (Connect GitHub). Always `git pull` before editing that file, since the site may have committed new entries.

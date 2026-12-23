@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24
+- Added ref-001 (red rotating-world title sequence) with a style breakdown in `references/ref-001.md`; `CLAUDE.md` now points to these files.
+
 ## 2026-12-20
 - Reference Library: Connect GitHub (fine-grained token) saves, edits and deletes references directly in `docs/data/references.json`; installable web app (manifest, icons, service worker).
 - Added the Reference Library site (`docs/`): static, no dependencies, data in `docs/data/references.json`. Added a reference-library section to `CLAUDE.md`.
