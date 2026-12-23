@@ -319,6 +319,47 @@
       "avoid": "Do not reuse its figures or footage; skip the recording overlays.",
       "notes": "Full nine-point breakdown in references/ref-008.md.",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-009",
+      "title": "Area chart under a ceiling line, then stepped line",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-009.md",
+      "type": "motion",
+      "tags": [
+        "data-viz",
+        "chart",
+        "area-chart",
+        "bar-graph",
+        "line",
+        "labels",
+        "transitions"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Arrow draws from the label"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Area grows to the ceiling"
+        },
+        {
+          "t": "0:07",
+          "s": 7,
+          "note": "Scene pushes down"
+        },
+        {
+          "t": "0:08",
+          "s": 8,
+          "note": "Staircase chart scales up"
+        }
+      ],
+      "copy": "Dark gridded background, grey area wiping up to a red limit line, hand-drawn yellow arrow, push-down transition, red staircase over growing data.",
+      "avoid": "Do not reuse its figures or wording.",
+      "notes": "Full nine-point breakdown in references/ref-009.md.",
+      "added": "2026-12-24"
     }
   ]
 }

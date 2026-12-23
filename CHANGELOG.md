@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-24
+- Added ref-009: area chart under a ceiling line, then stepped line.
 - Added ref-008: world map spread, typed counter, zoom back to one country.
 - Added ref-007: globe to street zoom with typed caption.
 - Added ref-006: grey map, country highlight, typed name, map to news.
