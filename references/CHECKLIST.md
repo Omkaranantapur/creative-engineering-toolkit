@@ -24,3 +24,4 @@ Every reference gets the same depth as ref-005:
 - Answer every point the owner names with the video, under "Owner likes".
 - Write a timeline table and a rebuild recipe.
 - Save it as `references/ref-NNN.md`, add it to `docs/data/references.json` and `CHANGELOG.md`, and push to `main`.
+- Add each new animation or transition to `references/MOVES.md`, with what must be on screen before and after.

@@ -1,0 +1,71 @@
+# Move library: mix these across references
+
+Each move is one reusable piece. "In" and "Out" say what the frame must look like before and after, which is what decides whether two moves can join. Details and timings are in `ref-NNN.md`. **Built** means it has been rendered in a video of ours; the rest are untested.
+
+## Camera and map
+
+| ID | Move | From | Time (s) | In → Out | Built |
+|---|---|---|---|---|---|
+| CAM-1 | Eased zoom on a flat map | 006, 008 | 1.7-4 | wide map → country close-up, or reverse | yes |
+| CAM-2 | Globe turn with push-in and drift | 003 | 0.8 | globe → same globe, new region | yes |
+| CAM-3 | Globe-to-street dive with hidden swaps | 007 | 2.7 | globe → one address | no |
+| CAM-4 | Satellite zoom with a hidden jump | 005 | 1.2 | wide terrain → region | no |
+
+## Highlight and label
+
+| ID | Move | From | Time (s) | In → Out | Built |
+|---|---|---|---|---|---|
+| HI-1 | One accent country on grey land | 006 | 0.7-1 | grey map → one coloured shape | yes |
+| HI-2 | Countries light up in turn, second colour in patches | 008 | 2-3 | grey map → many coloured | no |
+| HI-3 | Even tint over a region, surroundings dim | 005 | 0.6 | terrain → marked region | no |
+| LB-1 | Bar opens into a name tag, closes back | 005 | 0.2 | any → labelled point | no |
+| LB-2 | Name typed inside the shape | 006 | 1 | shape → named shape | no |
+| LB-3 | Typed caption, orange leading edge | 007 | 1 | any → titled frame | no |
+| LB-4 | Vertical word roll in a clipped window | 003 | 0.25 | old word → new word | no |
+| LB-5 | Letters snap in from tall strokes | 001 | 0.7 | empty → title | no |
+| LB-6 | Hand-drawn arrow draws from a label | 009, 002 | 0.6 | label → pointed object | no |
+
+## Transitions
+
+| ID | Move | From | Time (s) | Carries across | Built |
+|---|---|---|---|---|---|
+| TR-1 | Magnifier with fisheye grows into the next scene | 002 | 0.8-1.2 | nothing needed: the lens shows the next scene | yes |
+| TR-2 | Line turns into stairs and splits open | 001 | 0.1 | one diagonal line | no |
+| TR-3 | World rotates, fields swap | 001 | 0.35 | a centre pivot | yes |
+| TR-4 | Map pushes left, sheet slides in from the right | 005 | 0.6 | direction of movement | no |
+| TR-5 | Screen switches on into a rounded card | 006 | 0.3 | none: a deliberate break | no |
+| TR-6 | Whole scene pushes down over a fixed grid | 009 | 0.45 | the background grid | no |
+| TR-7 | Colour wave changes the data set | 008 | 2.5 | the map itself | no |
+| TR-8 | A shape reshapes into the next object | built 2026-12-24 (not from a reference) | 0.7 | one shape | yes |
+
+## Data and layout
+
+| ID | Move | From | Time (s) | In → Out | Built |
+|---|---|---|---|---|---|
+| DA-1 | Map splits into a grid | 004 | 0.8 | map → unit tiles | yes |
+| DA-2 | Units become donuts, then people | 004 | 1-1.5 | tiles → counted units | no |
+| DA-3 | Number typed inside a drawn circle | 008 | 0.6 | empty → figure | no |
+| DA-4 | Old figure shrinks inside a new circle | 008 | 0.8 | one figure → comparison | no |
+| DA-5 | Area wipes up to a limit line | 009 | 3.5 | axes → data at limit | no |
+| DA-6 | Stepped limit line over growing data | 009 | 5 | small chart → scaled chart | no |
+| DA-7 | Photos stack on a paper sheet | 005 | 1 frame each | sheet → collage | no |
+
+## Joining rules
+
+1. **Carry one thing across** every join: a shape, a line, a colour, a direction or a lens. If nothing carries, use TR-1.
+2. **Overlap by 0.2-0.3 s.** The next move starts before the last one settles.
+3. **Match direction and speed** at the join: leave fast, arrive fast, then ease out.
+4. **One big move at a time.** Labels and details animate in the holds.
+5. **One palette per video**: background, neutral, text and one accent. Recolour borrowed moves to fit.
+6. **One motion style per video**: either smooth, or stepped (2-3 frame holds). Default to smooth when the owner asks for no jitter.
+7. **Two type families at most.**
+8. **Leave reading time**: about 0.3 s a word on screen. Say so if the script will not fit the length.
+9. **At most two show transitions** (TR-1, TR-3, TR-8) in a short video.
+
+## Pairs that join well (untested unless both are marked built)
+
+- CAM-1 → HI-1 → TR-8: map to diagram (used in the India and China video).
+- Diagram → TR-1 → headline (used in the India and China video).
+- CAM-3 → LB-1 → TR-4 → DA-7: place, name, then photos.
+- HI-2 → DA-3 → DA-4: spread, then the numbers.
+- HI-1 → DA-1 → DA-2: country to the people in it.
