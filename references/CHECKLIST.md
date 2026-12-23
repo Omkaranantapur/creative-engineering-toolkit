@@ -13,3 +13,14 @@ The owner asked (2026-12-24) that every reference video be analysed against all 
 9. **Creative movement**: the one or two ideas that make the clip distinctive.
 
 State what was measured and what is estimated. Analyse sound only as far as it can actually be checked.
+
+## Method for every video
+
+Every reference gets the same depth as ref-005:
+
+- Check size, frame rate, length and audio level.
+- Look over the whole clip, then step frame by frame through each change.
+- Measure movement, timing and colours from the frames.
+- Answer every point the owner names with the video, under "Owner likes".
+- Write a timeline table and a rebuild recipe.
+- Save it as `references/ref-NNN.md`, add it to `docs/data/references.json` and `CHANGELOG.md`, and push to `main`.

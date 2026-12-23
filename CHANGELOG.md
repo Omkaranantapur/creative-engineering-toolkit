@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-24
+- Checklist: every reference video gets the same frame-by-frame method.
 - Added ref-005: satellite zoom, region highlight, name tag, photo sheet.
 - Added ref-004 (map split into districts, donuts and people) with `references/ref-004.md`.
 - Added `references/CHECKLIST.md` (nine-point video analysis); added that breakdown to ref-001 to ref-003; corrected the label animation in ref-003.
