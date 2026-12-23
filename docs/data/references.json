@@ -147,6 +147,53 @@
       "avoid": "Original wording, data, map artwork, figure cut-outs, audio; recording button",
       "notes": "15.73s screen recording, not stored in the repo",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-005",
+      "title": "Satellite zoom, region highlight, photo sheet",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-005.md",
+      "type": "motion",
+      "tags": [
+        "map",
+        "zoom",
+        "highlight",
+        "labels",
+        "transitions",
+        "slide",
+        "photo-stack",
+        "collage"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Zoom into the satellite map"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Region tint and name tag"
+        },
+        {
+          "t": "0:06",
+          "s": 6,
+          "note": "Map pushes left, white sheet slides in"
+        },
+        {
+          "t": "0:07",
+          "s": 7,
+          "note": "Photos stack"
+        },
+        {
+          "t": "0:09",
+          "s": 9,
+          "note": "Pointer label"
+        }
+      ],
+      "copy": "Zoom with a hidden jump, even blue-grey region tint, name tag opening from a line, right-to-left slide to an off-white sheet, stacked photos with a pointer label.",
+      "avoid": "Do not reuse its imagery or photos; skip the player's play button.",
+      "notes": "Full nine-point breakdown in references/ref-005.md.",
+      "added": "2026-12-24"
     }
   ]
 }
