@@ -35,6 +35,42 @@
       "avoid": "TVING logo and wordmark, the original characters, artwork, lettering and music",
       "notes": "3.27s clip, not stored in the repo",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-002",
+      "title": "Magnifier reveal on a bar chart",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-002.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "transitions",
+        "magnifier",
+        "fisheye",
+        "halftone",
+        "data-viz",
+        "minimal-colour"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "lens enters around 0.6s and reveals a hidden layer with fisheye distortion"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "lens scans with eased sweeps and holds; halftone grain on the text"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "around 2.8s the lens grows past the frame into the next scene"
+        }
+      ],
+      "copy": "Minimal colour combination, magnifier showing a different asset with fisheye, smooth transition, grain on text during the scan. Full breakdown in references/ref-002.md",
+      "avoid": "Vox watermark, the wording, chart, cut-out figure and artwork",
+      "notes": "4.13s clip, silent, not stored in the repo",
+      "added": "2026-12-24"
     }
   ]
 }
