@@ -107,6 +107,46 @@
       "avoid": "Vox branding, wording, textures, artwork, audio; recording cursor and button",
       "notes": "9.11s screen recording, not stored in the repo",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-004",
+      "title": "Map splits into districts, donuts, then people",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-004.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "map",
+        "split",
+        "data-viz",
+        "transitions",
+        "text-animation"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "chart slides away, map colours in and centres"
+        },
+        {
+          "t": "0:06",
+          "s": 6,
+          "note": "map cracks apart, then pieces fly into a grid"
+        },
+        {
+          "t": "0:08",
+          "s": 8,
+          "note": "donut charts sweep on; at 10.6s they become people"
+        },
+        {
+          "t": "0:14",
+          "s": 14,
+          "note": "banner wipes in and headline appears word by word"
+        }
+      ],
+      "copy": "Map animation with split: two-stage split into a grid, morph to donuts and then people in the same slots. Full breakdown in references/ref-004.md",
+      "avoid": "Original wording, data, map artwork, figure cut-outs, audio; recording button",
+      "notes": "15.73s screen recording, not stored in the repo",
+      "added": "2026-12-24"
     }
   ]
 }
