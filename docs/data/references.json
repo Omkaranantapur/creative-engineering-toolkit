@@ -272,6 +272,53 @@
       "avoid": "Do not reuse its imagery or wording; skip the player overlays.",
       "notes": "Full nine-point breakdown in references/ref-007.md.",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-008",
+      "title": "World map spread, typed counter, zoom back to one country",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-008.md",
+      "type": "motion",
+      "tags": [
+        "map",
+        "zoom",
+        "highlight",
+        "multi-country",
+        "counter",
+        "data-viz",
+        "text-animation",
+        "transitions"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Zoom out as countries light up"
+        },
+        {
+          "t": "0:03",
+          "s": 3,
+          "note": "Figure types in a circle"
+        },
+        {
+          "t": "0:05",
+          "s": 5,
+          "note": "Colour wave"
+        },
+        {
+          "t": "0:07",
+          "s": 7,
+          "note": "Old figure nests inside the new circle"
+        },
+        {
+          "t": "0:12",
+          "s": 12,
+          "note": "Zoom back to one country"
+        }
+      ],
+      "copy": "Eased pull-back to a world map, countries tinting in turn, typed figure in a drawn circle with the previous value nested inside, push back to one country.",
+      "avoid": "Do not reuse its figures or footage; skip the recording overlays.",
+      "notes": "Full nine-point breakdown in references/ref-008.md.",
+      "added": "2026-12-24"
     }
   ]
 }
