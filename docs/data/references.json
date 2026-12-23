@@ -236,6 +236,42 @@
       "avoid": "Do not reuse the news footage, logo or ticker.",
       "notes": "Full nine-point breakdown in references/ref-006.md.",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-007",
+      "title": "Globe to street zoom with typed caption",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-007.md",
+      "type": "motion",
+      "tags": [
+        "globe",
+        "map",
+        "zoom",
+        "labels",
+        "text-animation",
+        "typewriter",
+        "transitions"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Globe with bracketed title"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Zoom through hidden swaps"
+        },
+        {
+          "t": "0:03",
+          "s": 3,
+          "note": "Two-colour typed caption"
+        }
+      ],
+      "copy": "Continuous zoom from globe to street with hidden swaps, then a cream caption typed with an orange leading edge on translucent bars.",
+      "avoid": "Do not reuse its imagery or wording; skip the player overlays.",
+      "notes": "Full nine-point breakdown in references/ref-007.md.",
+      "added": "2026-12-24"
     }
   ]
 }

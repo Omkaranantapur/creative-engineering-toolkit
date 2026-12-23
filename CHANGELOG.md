@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-24
+- Added ref-007: globe to street zoom with typed caption.
 - Added ref-006: grey map, country highlight, typed name, map to news.
 - Checklist: every reference video gets the same frame-by-frame method.
 - Added ref-005: satellite zoom, region highlight, name tag, photo sheet.
