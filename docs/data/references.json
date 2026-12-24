@@ -669,6 +669,50 @@
       "avoid": "Do not reuse the app screens, photos, artwork or names.",
       "notes": "Keywords and timeline in references/ref-015.md. Source had no audio.",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-016",
+      "title": "3D shelf selector: spine turns to cover",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-016.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "carousel",
+        "3d",
+        "selector",
+        "explainer"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Section rises in"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Spine to cover turn"
+        },
+        {
+          "t": "0:05",
+          "s": 5,
+          "note": "Quick flip back"
+        },
+        {
+          "t": "0:09",
+          "s": 9,
+          "note": "Scroll away and back"
+        },
+        {
+          "t": "0:12",
+          "s": 12,
+          "note": "Loop home"
+        }
+      ],
+      "copy": "A row of spines; the chosen one turns to its cover, neighbours make room and it stays centred.",
+      "avoid": "Do not reuse the book covers, portraits or titles.",
+      "notes": "Keywords, measured layout and timeline in references/ref-016.md. Source had no audio.",
+      "added": "2026-12-25"
     }
   ]
 }

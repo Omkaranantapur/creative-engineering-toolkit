@@ -56,6 +56,7 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | TR-17 | Card ball collapses into light, one-frame switch to a gradient orb | 015 | 0.3 | card globe → end screen | no |
 | GR-7 | Camera flies through a cloud of cards | 015 | 1.5 | black → card cloud | no |
 | GR-8 | Cloud gathers into a turning globe | 015 | 0.6 | card cloud → sphere | no |
+| GR-9 | Spine turns to cover, row slides so it stays centred | 016 | 0.45 | spine row → focused item | no |
 
 ## Data and layout
 
