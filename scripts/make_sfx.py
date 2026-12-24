@@ -71,6 +71,14 @@ SOUNDS = {
                            for a, g in ((0, 1), (.045, .7), (.2, .8), (.245, .6))]),
     "spin-whoosh": swell(.45, 9000, 17000, .12),
     "soft-whoosh": swell(.35, 500, 8000, .2),
+    "bass-hit": mix(.45, [(0, 1, tone(55, .45, .12)), (0, .5, tone(90, .2, .05)),
+                          (0, .12, click(3000, 2000))]),
+    "fast-pulse": mix(2.0, [(i * .102, 1 if i % 4 == 0 else .55, click(7000, 5000, .05))
+                            for i in range(19)]
+                      + [(i * .408, .9, tone(60, .3, .09)) for i in range(5)]),
+    "end-hit": mix(1.8, [(0, 1, tone(55, .8, .25))]
+                   + [(0, g, tone(f, 1.8, .55)) for f, g in
+                      ((1721, .25), (3050, .3), (4194, .22), (7340, .1))]),
     "riser": mix(1.2, [(0, 1, swell(1.2, 150, 2500, 1.15))]),
 }
 LEVEL = {"soft-tap": .5, "chord-pop": .6, "ping-ticks": .6, "soft-whoosh": .3, "bike-bell": .35}

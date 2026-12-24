@@ -13,6 +13,9 @@ Original sounds made by `scripts/make_sfx.py`, modelled on the pitch and click t
 | `type-ticks.wav` | headline words landing | 12.37-13.0 |
 | `bike-bell.wav` | a bicycle arriving | 13.9-14.1 |
 | `spin-whoosh.wav` | 3D spin | 15.37-15.77 |
+| `bass-hit.wav` | section starts and hard cuts | ref-014: 0.6, 5.5, 7.13 |
+| `fast-pulse.wav` | fast phase (2 s, repeat as needed) | ref-014: 13.6-18.6 |
+| `end-hit.wav` | last line or logo | ref-014: 20.2 |
 | `riser.wav` | build before a big cut (extra, not from ref-012) | none |
 
 `all-sounds-preview.wav` plays them all in the order listed.

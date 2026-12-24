@@ -28,6 +28,8 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | LB-8 | Scramble decode | 010 | 0.2 | empty or line → line | no |
 | LB-9 | Size punch in instant steps | 010 | 0.6 | small word → full-frame word | no |
 | LB-10 | Headline words arrive pale then solid, then shrink to a side cell | 012 | 0.7 | empty cell → side label | no |
+| LB-11 | Text echo stack types, then collapses to one line | 014 | 1.6 | empty → one line | no |
+| LB-12 | Hand-drawn circle and underline on words | 014 | 0.5 | a line of text → emphasis | no |
 
 ## Transitions
 
@@ -47,6 +49,10 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | TR-12 | Page slide or push keeping the grid | 012 | 0.25 | grid → grid | no |
 | TR-13 | A mark or letter grows into a picture and fills the frame | 013 | 1.6 | word lockup → full-frame footage | no |
 | TR-14 | Full frame shrinks back between the words | 013 | 0.3 | footage → word lockup | no |
+| TR-15 | A small arrow grows and flies across, next word types behind it | 014 | 0.5 | line → big word | no |
+| TR-16 | Vertical push between sections | 014 | 0.3 | cards → lens | no |
+| GR-5 | Curved card fan, rotating on an arc | 014 | 0.4 in | empty → carousel | no |
+| GR-6 | Vertical image column, cards leave sideways one by one | 014 | 0.5 out | card → column → line | no |
 
 ## Data and layout
 

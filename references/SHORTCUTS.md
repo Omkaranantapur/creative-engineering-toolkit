@@ -34,6 +34,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `haystack` | ref-011 |
 | `grid-3d` | ref-012 |
 | `letter-zoom` | ref-013 |
+| `spark-reel` | ref-014 |
 
 ## Using a shortcut
 

@@ -567,6 +567,63 @@
       "avoid": "Do not reuse the source logo, name or footage.",
       "notes": "Full breakdown, measured sizes and letter variants in references/ref-013.md.",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-014",
+      "title": "Dark kinetic type reel with carousels and fast phase",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-014.md",
+      "type": "motion",
+      "tags": [
+        "typography",
+        "motion-graphics",
+        "text-animation",
+        "carousel",
+        "sfx",
+        "transitions",
+        "fast-phase",
+        "magnifier"
+      ],
+      "timestamps": [
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Spark and word fade"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "Arrow transition"
+        },
+        {
+          "t": "0:05",
+          "s": 5,
+          "note": "Card fan carousel"
+        },
+        {
+          "t": "0:08",
+          "s": 8,
+          "note": "Magnifier word bubbles"
+        },
+        {
+          "t": "0:13",
+          "s": 13,
+          "note": "Text echo stack"
+        },
+        {
+          "t": "0:16",
+          "s": 16,
+          "note": "Image column scroll"
+        },
+        {
+          "t": "0:18",
+          "s": 18,
+          "note": "Arrow badge line"
+        }
+      ],
+      "copy": "Word-by-word text, curved and vertical carousels, echo stacks, and a quiet gap before each hard hit.",
+      "avoid": "Do not reuse the name, logo, wording, photos, people or audio.",
+      "notes": "Keywords, frame timeline and sound cues in references/ref-014.md.",
+      "added": "2026-12-25"
     }
   ]
 }
