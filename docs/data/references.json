@@ -713,6 +713,55 @@
       "avoid": "Do not reuse the book covers, portraits or titles.",
       "notes": "Keywords, measured layout and timeline in references/ref-016.md. Source had no audio.",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-017",
+      "title": "Blue 3D explainer: cards, counter, flow, badge",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-017.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "3d",
+        "data-viz",
+        "explainer",
+        "transitions"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Three 3D step cards"
+        },
+        {
+          "t": "0:03",
+          "s": 3,
+          "note": "Dashboard count-up"
+        },
+        {
+          "t": "0:05",
+          "s": 5,
+          "note": "Icon on pedestal"
+        },
+        {
+          "t": "0:09",
+          "s": 9,
+          "note": "List fly-in"
+        },
+        {
+          "t": "0:12",
+          "s": 12,
+          "note": "Converging lines and coin spin"
+        },
+        {
+          "t": "0:16",
+          "s": 16,
+          "note": "Badge pop"
+        }
+      ],
+      "copy": "One dark stage with an object per idea: 3D cards, count-up dashboard, pedestal, list flow and badge.",
+      "avoid": "Do not reuse the logos or figures; do not copy the spelling and mirrored-text mistakes.",
+      "notes": "Keywords and timeline in references/ref-017.md. Source audio was silent.",
+      "added": "2026-12-25"
     }
   ]
 }
