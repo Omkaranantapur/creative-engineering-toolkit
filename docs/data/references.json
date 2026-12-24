@@ -522,6 +522,51 @@
       "avoid": "Do not reuse the studio name, wording, photos, 3D models or audio.",
       "notes": "Full breakdown in references/ref-012.md; sound effects in references/sfx/.",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-013",
+      "title": "Picture scales out of a mark between words",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-013.md",
+      "type": "motion",
+      "tags": [
+        "typography",
+        "motion-graphics",
+        "text-animation",
+        "scale-reveal",
+        "transitions",
+        "logo"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Square grows between words"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "Picture fills frame"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "Zoom back out"
+        },
+        {
+          "t": "0:05",
+          "s": 5,
+          "note": "Row of pictures builds"
+        },
+        {
+          "t": "0:08",
+          "s": 8,
+          "note": "Back to square"
+        }
+      ],
+      "copy": "A mark or letter grows into a picture, pushes the words apart, fills the frame, then returns for a seamless loop.",
+      "avoid": "Do not reuse the source logo, name or footage.",
+      "notes": "Full breakdown, measured sizes and letter variants in references/ref-013.md.",
+      "added": "2026-12-25"
     }
   ]
 }

@@ -45,6 +45,8 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | TR-10 | Match cut: one thing stays locked, pictures swap | 010 | 2 frames each | the locked word or frame | no |
 | TR-11 | Pictures shrink to a point, colour square grows into a cell | 012 | 0.6 | picture stack → solid cell | no |
 | TR-12 | Page slide or push keeping the grid | 012 | 0.25 | grid → grid | no |
+| TR-13 | A mark or letter grows into a picture and fills the frame | 013 | 1.6 | word lockup → full-frame footage | no |
+| TR-14 | Full frame shrinks back between the words | 013 | 0.3 | footage → word lockup | no |
 
 ## Data and layout
 

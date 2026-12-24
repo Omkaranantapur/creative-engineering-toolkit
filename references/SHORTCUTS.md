@@ -33,6 +33,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `viral-type` | ref-010 |
 | `haystack` | ref-011 |
 | `grid-3d` | ref-012 |
+| `letter-zoom` | ref-013 |
 
 ## Using a shortcut
 
