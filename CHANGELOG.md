@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-24
+- Added ref-011 (blocky toy-world story), the `roblox` shortcut and `skills/roblox-story-video`: style sheet, brief template and a tested Three.js kit with voice, captions and sound.
 - Added ref-010 (`viral-type`): fast typography reel with SFX cue times; new moves in MOVES.md.
 - Added references/MOVES.md: move library and joining rules across ref-001 to ref-009.
 - Every reference now has its own shortcut word. Added `scripts/build_lookup.py`, which builds `references/LOOKUP.pdf`; both are updated with every addition.

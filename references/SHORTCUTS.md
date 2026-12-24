@@ -11,6 +11,7 @@ One word that loads a whole style. The owner types it after the skill name, with
 | `typo` | typography, kinetic text | `typography` | Text is the main visual |
 | `motion` | motion graphics, mg | `motion-graphics` | Reels built from shapes, maps, charts and cut-outs |
 | `animated` | animation, animated reel | `animated-reel` | Drawn or illustrated reels with characters or scenes |
+| `roblox` | roblox style, blocky, toy world | `roblox` | Blocky 3D story videos, built with skills/roblox-story-video (read its SKILL.md) |
 | `maps` | map, globe | `map` | Map and globe moves |
 | `charts` | graph, data | `data-viz` | Charts and figures |
 
@@ -30,6 +31,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `map-spread` | ref-008 |
 | `ceiling-chart` | ref-009 |
 | `viral-type` | ref-010 |
+| `haystack` | ref-011 |
 
 ## Using a shortcut
 

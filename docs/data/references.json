@@ -416,6 +416,46 @@
       "avoid": "Do not reuse the studio name, logo, wording, photos or audio; no mugshot styling of real people.",
       "notes": "Full breakdown with sound cues in references/ref-010.md.",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-011",
+      "title": "Blocky toy-world story with one-word captions",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-011.md",
+      "type": "motion",
+      "tags": [
+        "roblox",
+        "animated-reel",
+        "3d",
+        "story",
+        "captions",
+        "vertical"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Answer already visible in the first shot; pull-back reveals the giant object"
+        },
+        {
+          "t": "0:32",
+          "s": 32,
+          "note": "Escalating list, one shot per item"
+        },
+        {
+          "t": "1:24",
+          "s": 84,
+          "note": "Sunset, fake ending, music drops out"
+        },
+        {
+          "t": "1:50",
+          "s": 110,
+          "note": "Question that sends viewers back to shot one"
+        }
+      ],
+      "copy": "Deadpan child narrator, hard cuts about every 1.5 s, steady push-ins, literal action on each word, yellow-green one-word pop captions, bright toy-town sets, sunset for the reveal.",
+      "avoid": "Do not reuse its story, characters, names, signs, voice or music. No Roblox logo or game items.",
+      "notes": "Full nine-point breakdown in references/ref-011.md. Build kit in skills/roblox-story-video.",
+      "added": "2026-12-24"
     }
   ]
 }

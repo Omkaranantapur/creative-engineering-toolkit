@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/","kit":"/kit/scripts/kit.js"}}</script>
+<script type="module">
+import { boot } from 'kit';
+try { const story = (await import('/project/story.js')).default, timing = await (await fetch('/project/build/timing.json')).json(); window.V = await boot(story, timing); window.grab = (n, q = .93) => V.frame(n).toDataURL('image/jpeg', q); window.ok = 1; } catch (e) { window.err = String(e.stack || e); }
+</script>

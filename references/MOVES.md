@@ -59,6 +59,17 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 
 Give each cut or text change one hit, within 0.1 s. Use clicks for fast swaps, an impact for a size punch, a riser before a big cut. Cue times are in `ref-010.md`.
 
+## Blocky 3D story
+
+| ID | Move | From | Time (s) | In → Out | Built |
+|---|---|---|---|---|---|
+| ST-1 | Pull back from a person to reveal the giant object | 011 | 2-3.5 | person → whole world | yes |
+| ST-2 | Hard cut on the phrase, action on the noun | 011 | 0.8-2.5 | any → any | yes |
+| ST-3 | Slow push-in, 5-15% a second | 011 | whole shot | wide → tighter | yes |
+| ST-4 | One-word caption pop with overshoot | 011 | 0.3 | word → next word | yes |
+| ST-5 | Locked camera, day flickers, pile shrinks | 011 | 4 | big → small | no |
+| ST-6 | Music and motion stop at the failure | 011 | 1-2 | busy → silent | yes |
+
 ## Joining rules
 
 1. **Carry one thing across** every join: a shape, a line, a colour, a direction or a lens. If nothing carries, use TR-1.
