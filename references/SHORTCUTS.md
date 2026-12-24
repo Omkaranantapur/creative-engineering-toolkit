@@ -29,6 +29,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `street-zoom` | ref-007 |
 | `map-spread` | ref-008 |
 | `ceiling-chart` | ref-009 |
+| `viral-type` | ref-010 |
 
 ## Using a shortcut
 

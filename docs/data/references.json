@@ -365,6 +365,57 @@
       "avoid": "Do not reuse its figures or wording.",
       "notes": "Full nine-point breakdown in references/ref-009.md.",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-010",
+      "title": "Fast typography reel with SFX-timed cuts",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-010.md",
+      "type": "motion",
+      "tags": [
+        "typography",
+        "motion-graphics",
+        "text-animation",
+        "sfx",
+        "match-cut",
+        "transitions",
+        "viral"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Word pop"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Scramble decode"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "Red flash card punch"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "Match cut photo swaps"
+        },
+        {
+          "t": "0:06",
+          "s": 6,
+          "note": "Size punches"
+        },
+        {
+          "t": "0:11",
+          "s": 11,
+          "note": "Serif word pop"
+        }
+      ],
+      "copy": "Word pop, scramble decode, size punches and match-cut photo swaps, each landing on a sound hit.",
+      "avoid": "Do not reuse the studio name, logo, wording, photos or audio; no mugshot styling of real people.",
+      "notes": "Full breakdown with sound cues in references/ref-010.md.",
+      "added": "2026-12-24"
     }
   ]
 }

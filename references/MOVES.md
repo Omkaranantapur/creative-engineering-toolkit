@@ -24,6 +24,9 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | LB-4 | Vertical word roll in a clipped window | 003 | 0.25 | old word → new word | no |
 | LB-5 | Letters snap in from tall strokes | 001 | 0.7 | empty → title | no |
 | LB-6 | Hand-drawn arrow draws from a label | 009, 002 | 0.6 | label → pointed object | no |
+| LB-7 | Word pop: appears high, drops to the line | 010 | 4 frames a word | empty → sentence | no |
+| LB-8 | Scramble decode | 010 | 0.2 | empty or line → line | no |
+| LB-9 | Size punch in instant steps | 010 | 0.6 | small word → full-frame word | no |
 
 ## Transitions
 
@@ -37,6 +40,8 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | TR-6 | Whole scene pushes down over a fixed grid | 009 | 0.45 | the background grid | no |
 | TR-7 | Colour wave changes the data set | 008 | 2.5 | the map itself | no |
 | TR-8 | A shape reshapes into the next object | built 2026-12-24 (not from a reference) | 0.7 | one shape | yes |
+| TR-9 | Full-colour flash with a card that steps larger | 010 | 0.2 | a sound hit | no |
+| TR-10 | Match cut: one thing stays locked, pictures swap | 010 | 2 frames each | the locked word or frame | no |
 
 ## Data and layout
 
@@ -49,6 +54,10 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | DA-5 | Area wipes up to a limit line | 009 | 3.5 | axes → data at limit | no |
 | DA-6 | Stepped limit line over growing data | 009 | 5 | small chart → scaled chart | no |
 | DA-7 | Photos stack on a paper sheet | 005 | 1 frame each | sheet → collage | no |
+
+## Sound
+
+Give each cut or text change one hit, within 0.1 s. Use clicks for fast swaps, an impact for a size punch, a riser before a big cut. Cue times are in `ref-010.md`.
 
 ## Joining rules
 
