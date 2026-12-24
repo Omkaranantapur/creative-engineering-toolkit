@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-25
+- Added ref-015 (`card-globe`): 3D card fly-through into a globe.
 - Added ref-014 (`spark-reel`): kinetic type, carousels, fast phase; three new sound effects.
 - Added ref-013 (`letter-zoom`): picture scaling out of a mark between words.
 - Added ref-012 (`grid-3d`): editorial grid, carousel and 3D pops.

@@ -624,6 +624,51 @@
       "avoid": "Do not reuse the name, logo, wording, photos, people or audio.",
       "notes": "Keywords, frame timeline and sound cues in references/ref-014.md.",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-015",
+      "title": "3D card fly-through that forms a globe",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-015.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "carousel",
+        "3d",
+        "globe",
+        "card-cloud",
+        "transitions"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Depth fly-through"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Second wave of cards"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "Gather into globe"
+        },
+        {
+          "t": "0:03",
+          "s": 3,
+          "note": "Spin, wash, collapse"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "Gradient orb"
+        }
+      ],
+      "copy": "A cloud of cards, a camera flight, a gather into a turning globe, then collapse into light.",
+      "avoid": "Do not reuse the app screens, photos, artwork or names.",
+      "notes": "Keywords and timeline in references/ref-015.md. Source had no audio.",
+      "added": "2026-12-25"
     }
   ]
 }

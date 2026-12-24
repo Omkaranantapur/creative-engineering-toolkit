@@ -35,6 +35,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `grid-3d` | ref-012 |
 | `letter-zoom` | ref-013 |
 | `spark-reel` | ref-014 |
+| `card-globe` | ref-015 |
 
 ## Using a shortcut
 

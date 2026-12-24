@@ -53,6 +53,9 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | TR-16 | Vertical push between sections | 014 | 0.3 | cards → lens | no |
 | GR-5 | Curved card fan, rotating on an arc | 014 | 0.4 in | empty → carousel | no |
 | GR-6 | Vertical image column, cards leave sideways one by one | 014 | 0.5 out | card → column → line | no |
+| TR-17 | Card ball collapses into light, one-frame switch to a gradient orb | 015 | 0.3 | card globe → end screen | no |
+| GR-7 | Camera flies through a cloud of cards | 015 | 1.5 | black → card cloud | no |
+| GR-8 | Cloud gathers into a turning globe | 015 | 0.6 | card cloud → sphere | no |
 
 ## Data and layout
 
