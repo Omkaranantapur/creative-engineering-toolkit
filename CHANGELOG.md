@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+- Added ref-012 (`grid-3d`): editorial grid, carousel and 3D pops.
+- Added an original sound effects library (`references/sfx/`, `scripts/make_sfx.py`).
+
 ## 2026-12-24
 - roblox-story-video: added a ready cast of twelve people and four animals, a measured music guide (`references/music.md`) and a new music engine; corrected the earlier music and effect notes in ref-011.
 - Added ref-011 (blocky toy-world story), the `roblox` shortcut and `skills/roblox-story-video`: style sheet, brief template and a tested Three.js kit with voice, captions and sound.

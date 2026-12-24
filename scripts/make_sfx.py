@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Make original sound effects modelled on the timing and pitch measured in ref-012.
+
+No audio from any reference video is used. Needs numpy.
+Run: python3 scripts/make_sfx.py
+"""
+import wave
+from pathlib import Path
+import numpy as np
+
+SR = 44100
+OUT = Path(__file__).resolve().parent.parent / "references/sfx"
+rng = np.random.default_rng(11)
+
+
+def t(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def env(x, decay, attack=0.002):
+    s = np.arange(len(x)) / SR
+    return x * np.minimum(1, s / attack) * np.exp(-s / decay)
+
+
+def band(d, lo, hi):
+    spec = np.fft.rfft(rng.standard_normal(int(d * SR)))
+    f = np.fft.rfftfreq(int(d * SR), 1 / SR)
+    spec[(f < lo) | (f > hi)] = 0
+    x = np.fft.irfft(spec, int(d * SR))
+    return x / np.abs(x).max()
+
+
+def tone(f, d, decay):
+    return env(np.sin(2 * np.pi * f * t(d)), decay)
+
+
+def mix(d, parts):
+    out = np.zeros(int(d * SR))
+    for at, gain, x in parts:
+        i = int(at * SR)
+        x = x[: len(out) - i]
+        out[i:i + len(x)] += gain * x
+    return out
+
+
+def click(centre, width=1500, d=0.03):
+    return env(band(d, centre - width, centre + width), 0.006, 0.0005)
+
+
+def swell(d, lo, hi, peak_at):
+    s = t(d)
+    shape = np.where(s < peak_at, (s / peak_at) ** 2, np.clip((d - s) / (d - peak_at), 0, 1))
+    return band(d, lo, hi) * shape[: int(d * SR)]
+
+
+SOUNDS = {
+    "soft-tap": mix(.25, [(0, 1, tone(71, .25, .06)), (0, .2, tone(1197, .1, .015))]),
+    "chord-pop": mix(.4, [(0, 1, tone(262, .4, .09)), (0, .7, tone(528, .4, .08)),
+                          (0, .7, tone(663, .4, .07))]),
+    "ping-ticks": mix(.45, [(a, 1, mix(.1, [(0, 1, tone(6076, .1, .018)), (0, .3, click(15000))]))
+                            for a in (0, .11, .224, .334)]),
+    "zip-ratchet": mix(.42, [(a, 1, click(18700, 1200)) for a in
+                             (0, .04, .07, .14, .174, .209, .244, .279, .314, .349)]
+                       + [(a, .5, click(1200, 700)) for a in (0, .14, .244, .349)]),
+    "winder-ratchet": mix(.75, [(a, 1, mix(.05, [(0, 1, tone(9700, .05, .008)), (0, .6, click(5000, 3000))]))
+                                for a in (0, .07, .14, .209, .284, .349, .419, .514, .559, .623, .698)]),
+    "type-ticks": mix(.4, [(i * .035, 1, click(18500, 1500)) for i in range(9)]
+                      + [(i * .07, .5, click(2500, 1500)) for i in range(5)]),
+    "bike-bell": mix(1.1, [(a, g, mix(1, [(0, w, tone(f, 1, .28)) for f, w in
+                                          ((3964, .6), (6828, 1), (10508, .9), (14407, .4))]))
+                           for a, g in ((0, 1), (.045, .7), (.2, .8), (.245, .6))]),
+    "spin-whoosh": swell(.45, 9000, 17000, .12),
+    "soft-whoosh": swell(.35, 500, 8000, .2),
+    "riser": mix(1.2, [(0, 1, swell(1.2, 150, 2500, 1.15))]),
+}
+LEVEL = {"soft-tap": .5, "chord-pop": .6, "ping-ticks": .6, "soft-whoosh": .3, "bike-bell": .35}
+
+
+def write(name, x, level):
+    x = x / np.abs(x).max() * level
+    fade = int(.004 * SR)
+    x[-fade:] *= np.linspace(1, 0, fade)
+    with wave.open(str(OUT / f"{name}.wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((x * 32767).astype(np.int16).tobytes())
+    return x
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    reel = []
+    for name, x in SOUNDS.items():
+        x = write(name, x, LEVEL.get(name, .55))
+        reel += [x, np.zeros(int(.6 * SR))]
+        print(name, f"{len(x) / SR:.2f}s")
+    write("all-sounds-preview", np.concatenate(reel), .6)

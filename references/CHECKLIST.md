@@ -25,3 +25,7 @@ Every reference gets the same depth as ref-005:
 - Write a timeline table and a rebuild recipe.
 - Save it as `references/ref-NNN.md`, add it to `docs/data/references.json` and `CHANGELOG.md`, and push to `main`.
 - Add each new animation or transition to `references/MOVES.md`, with what must be on screen before and after.
+
+## Sound effects
+
+For every reference, list each sound cue with its time. Add new kinds of effect to `scripts/make_sfx.py` as original sounds, and list them in `sfx/README.md`. Never store the video's own audio.

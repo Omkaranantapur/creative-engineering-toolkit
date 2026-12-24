@@ -456,6 +456,72 @@
       "avoid": "Do not reuse its story, characters, names, signs, voice or music. No Roblox logo or game items.",
       "notes": "Full nine-point breakdown in references/ref-011.md. Build kit in skills/roblox-story-video.",
       "added": "2026-12-24"
+    },
+    {
+      "id": "ref-012",
+      "title": "Editorial grid reel: carousel, 3D pops, SFX",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-012.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "grid",
+        "carousel",
+        "3d",
+        "transitions",
+        "sfx",
+        "typography-layout"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "Grid movement"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "Carousel opening"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "Diagonal fan"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "Shrink to colour square"
+        },
+        {
+          "t": "0:05",
+          "s": 5,
+          "note": "3D chair turn"
+        },
+        {
+          "t": "0:08",
+          "s": 8,
+          "note": "Red diagonal grid"
+        },
+        {
+          "t": "0:09",
+          "s": 9,
+          "note": "3D pop from centre"
+        },
+        {
+          "t": "0:12",
+          "s": 12,
+          "note": "Headline build"
+        },
+        {
+          "t": "0:15",
+          "s": 15,
+          "note": "3D spin"
+        }
+      ],
+      "copy": "One dashed grid joining all sections, carousel and fan of pictures, shrink to colour, 3D pop and turn, sound on each move.",
+      "avoid": "Do not reuse the studio name, wording, photos, 3D models or audio.",
+      "notes": "Full breakdown in references/ref-012.md; sound effects in references/sfx/.",
+      "added": "2026-12-25"
     }
   ]
 }

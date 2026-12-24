@@ -1,0 +1,18 @@
+# Sound effects library
+
+Original sounds made by `scripts/make_sfx.py`, modelled on the pitch and click timing measured in ref-012. They are look-alikes, not copies: no audio from the video is stored. They were checked by measurement, not by ear.
+
+| File | Use it for | In ref-012 at (s) |
+|---|---|---|
+| `soft-tap.wav` | grid or layout moves | 0.42, 0.79 |
+| `chord-pop.wav` | first picture opening | 1.35 |
+| `ping-ticks.wav` | four cards opening one after another | 1.72-2.05 |
+| `zip-ratchet.wav` | stack fanning into a diagonal | 2.37-2.73 |
+| `soft-whoosh.wav` | page slide | about 3.2 |
+| `winder-ratchet.wav` | pictures flying in and shrinking | 3.82-4.52 |
+| `type-ticks.wav` | headline words landing | 12.37-13.0 |
+| `bike-bell.wav` | a bicycle arriving | 13.9-14.1 |
+| `spin-whoosh.wav` | 3D spin | 15.37-15.77 |
+| `riser.wav` | build before a big cut (extra, not from ref-012) | none |
+
+`all-sounds-preview.wav` plays them all in the order listed.

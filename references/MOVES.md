@@ -27,6 +27,7 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | LB-7 | Word pop: appears high, drops to the line | 010 | 4 frames a word | empty → sentence | no |
 | LB-8 | Scramble decode | 010 | 0.2 | empty or line → line | no |
 | LB-9 | Size punch in instant steps | 010 | 0.6 | small word → full-frame word | no |
+| LB-10 | Headline words arrive pale then solid, then shrink to a side cell | 012 | 0.7 | empty cell → side label | no |
 
 ## Transitions
 
@@ -42,6 +43,8 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | TR-8 | A shape reshapes into the next object | built 2026-12-24 (not from a reference) | 0.7 | one shape | yes |
 | TR-9 | Full-colour flash with a card that steps larger | 010 | 0.2 | a sound hit | no |
 | TR-10 | Match cut: one thing stays locked, pictures swap | 010 | 2 frames each | the locked word or frame | no |
+| TR-11 | Pictures shrink to a point, colour square grows into a cell | 012 | 0.6 | picture stack → solid cell | no |
+| TR-12 | Page slide or push keeping the grid | 012 | 0.25 | grid → grid | no |
 
 ## Data and layout
 
@@ -55,7 +58,18 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | DA-6 | Stepped limit line over growing data | 009 | 5 | small chart → scaled chart | no |
 | DA-7 | Photos stack on a paper sheet | 005 | 1 frame each | sheet → collage | no |
 
+## Grid and 3D
+
+| ID | Move | From | Time (s) | In → Out | Built |
+|---|---|---|---|---|---|
+| GR-1 | Dashed grid slides, carrying text and pictures | 012 | 0.3 | any layout → new layout | no |
+| GR-2 | Carousel opens from behind one card | 012 | 0.4 | single card → row | no |
+| GR-3 | Row fans into a diagonal and sweeps out | 012 | 0.8 | row → empty grid | no |
+| GR-4 | 3D object pops past its cell, settles, turns | 012 | 0.6 | colour cell → product | no |
+
 ## Sound
+
+Reusable effects are in `sfx/` (see `sfx/README.md`).
 
 Give each cut or text change one hit, within 0.1 s. Use clicks for fast swaps, an impact for a size punch, a riser before a big cut. Cue times are in `ref-010.md`.
 
