@@ -10,8 +10,8 @@ import argparse, difflib, glob, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np, soundfile as sf, sherpa_onnx as so  # needs sherpa-onnx below 2.0, which drops words it has no entry for
 VOICES = "af_alloy af_aoede af_bella af_heart af_jessica af_kore af_nicole af_nova af_river af_sarah af_sky am_adam am_echo am_eric am_fenrir am_liam am_michael am_onyx am_puck am_santa bf_alice bf_emma bf_isabella bf_lily bm_daniel bm_fable bm_george bm_lewis".split()  # model order
-a = argparse.ArgumentParser(); a.add_argument("project"); a.add_argument("--voice", default="af_heart"); a.add_argument("--speed", type=float, default=1.12)
-a.add_argument("--pitch", type=float, default=1.0); a.add_argument("--audio"); a.add_argument("--gap", type=float, default=.1); a.add_argument("--models", default=os.path.expanduser("~/.cache/roblox-story-video")); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument("project"); a.add_argument("--voice", default="af_heart"); a.add_argument("--speed", type=float, default=1.08)
+a.add_argument("--pitch", type=float, default=1.06); a.add_argument("--audio"); a.add_argument("--gap", type=float, default=.1); a.add_argument("--models", default=os.path.expanduser("~/.cache/roblox-story-video")); a = a.parse_args()
 P = Path(a.project); B = P / "build"; B.mkdir(parents=True, exist_ok=True); SR = 24000
 if a.voice not in VOICES: sys.exit("Voices: " + ", ".join(VOICES))
 def model(kind, name):

@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-export { THREE };
+import { CAST } from './cast.js';
+export { THREE, CAST };
 
 // ---------- maths ----------
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -147,7 +148,7 @@ function drawFace(g, look, face, mouth, blink) {
 }
 
 // ---------- hair, hats, beards ----------
-function hair(kind, c) {
+function hair(kind, c, tucked) {
   const m = mat(c, { roughness: .32 }), g = new THREE.Group();
   const cap = (d = .5) => { const o = mesh(geo('cap' + d, () => new THREE.SphereGeometry(.86, 28, 16, 0, 6.2832, 0, Math.PI * d)), m, 0, .62, -.04); o.scale.set(1, .92, .98); o.rotation.x = -.5; return o; };
   const spikes = (n, r, y, len, tilt, fat = .24) => { for (let i = 0; i < n; i++) { const a = i / n * 6.283 + .3, k = cone(fat, len * (1 + .25 * Math.sin(i * 5)), m, Math.cos(a) * r, y, Math.sin(a) * r - .05, 8); k.rotation.set(Math.sin(a) * tilt, 0, -Math.cos(a) * tilt); g.add(k); } };
@@ -155,6 +156,7 @@ function hair(kind, c) {
   const side = (len) => { for (const s of [-1, 1]) { const b = ball(.3, m, s * .7, .62 - len / 2, -.08, .55, len / .5, 1.35); g.add(b); } };
   if (kind === 'none') return g;
   g.add(cap(), box(1.5, .6, 1.3, m, 0, 1.16, -.03, .29));
+  if (tucked) { side(.3); if (kind === 'long' || kind === 'bob') g.add(box(1.4, kind === 'long' ? 2.1 : 1.1, .42, m, 0, kind === 'long' ? -.22 : .25, -.62, .2)); if (kind === 'ponytail') g.add(ball(.34, m, 0, .2, -1, .9, 1.8, .9)); g.children[1].scale.y = .7; g.children[1].position.y = 1.1; return g; }
   if (kind === 'spiky') { spikes(9, .56, 1.2, .62, .75); spikes(5, .25, 1.42, .6, .35); fringe(5); side(.3); }
   if (kind === 'short') { fringe(6, .92, .2); side(.24); }
   if (kind === 'swept') { for (let i = 0; i < 5; i++) { const b = ball(.32, m, -.5 + i * .25, 1.12 + i * .045, .42, 1, .62, 1.05); b.rotation.z = .35; g.add(b); } side(.3); }
@@ -171,7 +173,7 @@ function hat(kind, c) {
   if (kind === 'tophat') g.add(tube(1.15, 1.15, .1, c, 0, y, 0), tube(.76, .7, 1.1, c, 0, y + .58, 0), tube(.74, .73, .2, '#e2b13c', 0, y + .16, 0));
   if (kind === 'straw') g.add(tube(1.4, 1.45, .1, c, 0, y - .04, 0), tube(.62, .8, .55, c, 0, y + .27, 0), tube(.79, .82, .16, '#c8372d', 0, y + .1, 0));
   if (kind === 'fedora') g.add(tube(1.2, 1.24, .1, c, 0, y, 0), tube(.66, .8, .58, c, 0, y + .32, 0), tube(.81, .82, .16, '#22201f', 0, y + .12, 0));
-  if (kind === 'cap') { const v = tube(.72, .72, .09, c, 0, y + .02, .6); g.add(mesh(geo('hc', () => new THREE.SphereGeometry(.92, 24, 12, 0, 6.2832, 0, 1.5)), c, 0, y - .08, -.05), v); }
+  if (kind === 'cap') { const d = mesh(geo('hc', () => new THREE.SphereGeometry(.92, 24, 12, 0, 6.2832, 0, 1.5)), c, 0, y - .06, -.03), v = box(1.36, .1, .95, c, 0, y + .02, .98, .05); d.scale.y = .72; v.rotation.x = .1; g.add(d, v, tube(.9, .92, .2, c, 0, y + .03, -.03), ball(.09, c, 0, y + .6, -.03)); }
   if (kind === 'beanie') g.add(mesh(geo('hc', () => new THREE.SphereGeometry(.92, 24, 12, 0, 6.2832, 0, 1.5)), c, 0, y - .06, -.05), tube(.93, .95, .28, c, 0, y + .06, -.05), ball(.2, '#fff', 0, y + .9, 0));
   if (kind === 'crown') { g.add(tube(.8, .74, .36, mat(c, { metalness: .5, roughness: .25 }), 0, y + .15, 0)); for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; g.add(cone(.17, .42, mat(c, { metalness: .5, roughness: .25 }), Math.cos(a) * .68, y + .5, Math.sin(a) * .68, 6), ball(.08, '#e33b4e', Math.cos(a) * .79, y + .15, Math.sin(a) * .79)); } }
   if (kind === 'chef') { g.add(tube(.76, .72, .5, c, 0, y + .15, 0)); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; g.add(ball(.42, c, Math.cos(a) * .42, y + .62, Math.sin(a) * .42)); } g.add(ball(.5, c, 0, y + .75, 0)); }
@@ -233,6 +235,12 @@ export function character(look = {}) {
   torso.add(box(2.04, .2, 1.1, look.belt || '#24242a', 0, .1, 0, .06), box(.34, .24, .1, '#e4b32f', 0, .1, .56, .04));
   if (look.cape) { const c = box(1.8, 2.7, .1, look.cape, 0, .75, -.66, .05); c.rotation.x = .12; torso.add(c); }
   if (look.necklace) for (let i = 0; i < 9; i++) { const a = Math.PI * (i / 8); torso.add(ball(.09, look.necklace, -Math.cos(a) * .5, 1.92 - Math.sin(a) * .32, .56)); }
+  if (look.coat) { for (const sx of [-1, 1]) { torso.add(box(.62, 2.0, .1, look.coat, sx * .73, 1, .57, .05)); hips.add(box(.66, 1.1, .12, look.coat, sx * .72, 1.5, .6, .05)); } hips.add(box(2.1, 1.1, .12, look.coat, 0, 1.5, -.58, .05), box(.12, 1.1, 1.2, look.coat, 1.05, 1.5, 0, .05), box(.12, 1.1, 1.2, look.coat, -1.05, 1.5, 0, .05)); torso.add(box(2.06, 1.96, .1, look.coat, 0, 1, -.55, .05)); }
+  if (look.pocket) torso.add(box(.42, .4, .06, look.pocket, .55, 1.35, .66, .04), tube(.035, .035, .3, '#d8342f', .48, 1.6, .67), tube(.035, .035, .3, '#2f7fe6', .62, 1.6, .67));
+  if (look.badge) { const b = cone(.2, .06, '#ffd23c', .55, 1.45, .58, 5); b.rotation.x = Math.PI / 2; torso.add(b); }
+  if (look.shawl) { for (const sx of [-1, 1]) torso.add(box(1.14, .7, 1.2, look.shawl, sx * 1.5, 1.72, 0, .16)); torso.add(box(2.2, .66, 1.26, look.shawl, 0, 1.76, 0, .16), box(.55, 1.7, .1, look.shawl, .45, .95, .6, .05), box(.55, .16, .12, '#ffd27a', .45, .16, .61, .04)); }
+  if (look.backpack) { torso.add(box(1.5, 1.6, .7, look.backpack, 0, 1.05, -.86, .2), box(1.1, .7, .3, look.backpack, 0, .75, -1.26, .12)); for (const sx of [-1, 1]) torso.add(box(.24, 1.9, .08, look.backpack, sx * .68, 1.05, .56, .04)); }
+  if (look.tie) torso.add(box(.34, 1.3, .07, look.tie, 0, 1.2, .57, .05), box(.42, .3, .1, look.tie, 0, 1.86, .57, .06));
   if (look.sash) { const s = box(.34, 2.35, .06, look.sash, 0, 1, .56, .03); s.rotation.z = -.72; torso.add(s); }
   const arm = s => { const g = new THREE.Group(), e = new THREE.Group(); g.position.set(s * 1.5, 1.86, 0); g.add(box(1, 1.12, 1.04, sleeve, 0, -.42, 0, .14)); e.position.y = -.9; e.add(box(.92, 1.18, .94, look.gloves || (look.longSleeves ? sleeve : skin), 0, -.44, 0, .17)); if (look.longSleeves) e.add(box(.94, .4, .96, look.gloves || skin, 0, -.9, 0, .17)); const h = new THREE.Group(); h.position.y = -1.05; e.add(h); g.add(e); torso.add(g); return { g, e, h }; };
   const A = { l: arm(1), r: arm(-1) };
@@ -243,9 +251,14 @@ export function character(look = {}) {
   const cv = document.createElement('canvas'); cv.width = cv.height = 512; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const fg = geo('face', () => { const p = new THREE.PlaneGeometry(1.26, 1.26, 16, 1), a = p.attributes.position; for (let i = 0; i < a.count; i++) { const x = Math.abs(a.getX(i)); a.setZ(i, x > .31 ? -(.4 - Math.sqrt(Math.max(0, .16 - (x - .31) ** 2))) : 0); } p.computeVertexNormals(); return p; }); // follows the head's rounded corners
   const fm = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 })); fm.position.set(0, .66, .682); head.add(fm);
-  head.add(hair(look.hair, look.hairColor), hat(look.hat, look.hatColor || '#26262c'));
+  head.add(hair(look.hair, look.hairColor, look.hat && look.hat !== 'crown'), hat(look.hat, look.hatColor || '#26262c'));
   if (look.beard) { const b = mat(look.beard, { roughness: .5 }); head.add(ball(.36, b, 0, -.02, .5, 1.6, .95, .62), ball(.3, b, 0, -.45, .52, 1.1, 1.5, .5)); for (const s of [-1, 1]) head.add(ball(.22, b, s * .62, .32, .42, .6, 1.6, .9)); }
   if (look.mustache) for (const s of [-1, 1]) { const b = ball(.17, look.mustache, s * .19, .47, .72, 1.5, .55, .5); b.rotation.z = -s * .3; head.add(b); }
+  if (look.shades) { for (const sx of [-1, 1]) head.add(box(.52, .36, .1, '#141418', sx * .29, .76, .72, .1)); head.add(box(.2, .08, .1, '#141418', 0, .82, .73, .03)); }
+  if (look.goggles) { for (const sx of [-1, 1]) { const g = tube(.27, .27, .16, look.goggles, sx * .3, 1.17, .7), l = tube(.2, .2, .18, mat('#8fe3ff', { roughness: .1, emissive: '#2a9fd0', emissiveIntensity: .35 }), sx * .3, 1.17, .71); g.rotation.x = l.rotation.x = Math.PI / 2; head.add(g, l); } head.add(box(1.72, .16, 1.5, '#3a2a22', 0, 1.17, -.06, .06)); }
+  if (look.earrings) for (const sx of [-1, 1]) head.add(ball(.09, look.earrings, sx * .74, .42, .1));
+  if (look.bow) for (const sx of [-1, 1]) { const b = cone(.26, .42, look.bow, .42 + sx * .22, 1.5, .1, 8); b.rotation.z = sx * Math.PI / 2; head.add(b); }
+  if (look.bindi) head.add(ball(.05, look.bindi, 0, .97, .67));
   root.scale.setScalar(look.size); let last = '';
   const c = {
     root, rig, head, torso, handL: A.l.h, handR: A.r.h, look, faceName: 'happy', mouthV: 0, blink: true, seed: Math.random(),
@@ -273,7 +286,7 @@ export function randomLook(R) { // background townsfolk
 export function crowd(S, n, place, seed = 5) { const R = rng(seed); return Array.from({ length: n }, (_, i) => { const c = S.cast(randomLook(R)); c.seed = R() * 9; c.at(...place(i, R)); return c; }); }
 
 // ---------- animals ----------
-export function animal(kind = 'dog', color) {
+export function animal(kind = 'dog', color, extra) {
   const g = new THREE.Group(), head = new THREE.Group(), legs = []; const C = color || { dog: '#c98a4b', cat: '#ef9a3c', cow: '#ffffff', chicken: '#ffffff', pig: '#f59fb0', frog: '#46c83c', sheep: '#fbf7ee', horse: '#8a5430' }[kind] || '#c98a4b';
   const eye = (x, y, z, r = .11) => [ball(r, '#fff', x, y, z), ball(r * .62, '#17110f', x, y, z + r * .52)];
   if (kind === 'chicken') { g.add(ball(.6, C, 0, .95, 0, .9, 1, 1.1), ball(.2, C, 0, 1.25, -.7, 1, 1.4, .8)); for (const s of [-1, 1]) g.add(tube(.05, .05, .5, '#f0a020', s * .22, .25, 0), ball(.26, C, s * .52, .95, 0, .4, .9, 1.3)); head.position.set(0, 1.45, .35); head.add(ball(.36, C, 0, .15, 0), cone(.13, .3, '#f5a623', 0, .1, .42), ball(.12, '#e2352f', 0, .55, 0, .6, 1.2, 1.4), ball(.09, '#e2352f', 0, -.12, .34), ...eye(-.17, .22, .27, .08), ...eye(.17, .22, .27, .08)); head.children[1].rotation.x = Math.PI / 2; }
@@ -281,11 +294,12 @@ export function animal(kind = 'dog', color) {
   else { const big = kind === 'cow' || kind === 'horse' ? 1.5 : kind === 'cat' ? .75 : 1; const body = new THREE.Group(); body.add(box(1.1, 1, 1.9, C, 0, 1.2, 0, .3)); for (const x of [-.34, .34]) for (const z of [-.65, .65]) { const l = group(box(.34, .85, .34, kind === 'sheep' ? '#3a3330' : C, 0, -.4, 0, .08), box(.36, .14, .38, '#3a2a22', 0, -.78, 0, .04)); l.position.set(x, .85, z); legs.push(l); body.add(l); }
     if (kind === 'sheep') { const R = rng(2); for (let i = 0; i < 26; i++) body.add(ball(.36, C, (R() - .5) * 1.2, 1.1 + R() * .6, (R() - .5) * 1.9)); }
     if (kind === 'cow') { const R = rng(9); for (let i = 0; i < 7; i++) body.add(ball(.26, '#1c1a1c', (i % 2 ? .47 : -.47), .95 + R() * .5, (R() - .5) * 1.5, .35, 1 + R() * .4, 1 + R())); }
-    body.add(at(tube(.06, .08, .8, C, 0, 0, 0), 0, 1.5, -1.05)); body.children.at(-1).rotation.x = -.7;
-    head.position.set(0, 1.75, .95); const face = kind === 'sheep' ? '#3a3330' : C; head.add(box(.85, .8, .75, face, 0, .2, .1, .24), box(.55, .4, .36, kind === 'cow' || kind === 'pig' ? '#f28aa0' : '#fbe6cf', 0, .02, .5, .15), ball(.09, '#2a1a18', -.12, .06, .68), ball(.09, '#2a1a18', .12, .06, .68), ...eye(-.23, .36, .44, .12), ...eye(.23, .36, .44, .12));
-    for (const s of [-1, 1]) { const e = kind === 'cat' ? cone(.18, .36, C, s * .27, .74, .05, 4) : ball(.2, kind === 'dog' ? '#7a4a24' : face, s * .5, kind === 'dog' ? .32 : .5, .02, kind === 'cow' ? 1.3 : .5, kind === 'dog' ? 1.6 : .7, .8); head.add(e); if (kind === 'cow') head.add(cone(.08, .3, '#f1e3c0', s * .28, .74, 0, 8)); }
+    body.add(at(tube(.06, .08, .8, C, 0, 0, 0), 0, 1.5, -1.05)); body.children.at(-1).rotation.x = kind === 'cat' ? -.25 : -.7; if (kind === 'cat') { body.children.at(-1).scale.y = 1.6; body.children.at(-1).position.y = 1.9; }
+    head.position.set(0, 1.75, .95); const face = kind === 'sheep' ? '#3a3330' : C, cat = kind === 'cat'; head.add(...[box(.85, .8, .75, face, 0, .2, .1, .24), cat ? [ball(.15, '#fbf3ea', -.11, .0, .46, 1, .8, .7), ball(.15, '#fbf3ea', .11, .0, .46, 1, .8, .7), ball(.06, '#ef7d95', 0, .1, .56), ...[-1, 1].flatMap(q => [.05, -.05].map(h => { const w = box(.42, .02, .02, '#ffffff', q * .42, h, .5, .008); w.rotation.z = q * h * 3; return w; }))] : [box(.55, .4, .36, kind === 'cow' || kind === 'pig' ? '#f28aa0' : '#fbe6cf', 0, .02, .5, .15), ball(.09, '#2a1a18', -.12, .06, .68), ball(.09, '#2a1a18', .12, .06, .68)], ...eye(-.23, .36, .44, .12), ...eye(.23, .36, .44, .12)].flat());
+    for (const s of [-1, 1]) { const e = kind === 'cat' ? cone(.2, .44, C, s * .3, .74, .05, 4) : ball(.2, kind === 'dog' ? '#7a4a24' : face, s * .5, kind === 'dog' ? .32 : .5, .02, kind === 'cow' ? 1.3 : .5, kind === 'dog' ? 1.6 : .7, .8); head.add(e); if (kind === 'cow') head.add(cone(.08, .3, '#f1e3c0', s * .28, .74, 0, 8)); }
     body.add(head); body.scale.setScalar(big); g.add(body); }
   if (!head.parent) g.add(head);
+  for (const [k, v] of Object.entries(extra || {})) { const f = kind === 'chicken' || kind === 'frog' ? .55 : 1; if (k === 'shades') { for (const sx of [-1, 1]) head.add(box(.3 * f, .22 * f, .08, '#141418', sx * .23 * f, .36 * (f < 1 ? .62 : 1), (f < 1 ? .4 : .56), .05)); head.add(box(.16 * f, .05, .08, '#141418', 0, .4 * (f < 1 ? .62 : 1), (f < 1 ? .4 : .56), .02)); } if (k === 'hat') { const h = hat(v[0], v[1]); h.scale.setScalar((kind === 'cat' ? .4 : .52) * (f < 1 ? .62 : 1)); h.position.y = f < 1 ? .12 : kind === 'cat' ? .2 : .08; head.add(h); } if (k === 'tie') head.add(box(.2 * f, .55 * f, .06, v, 0, -.5 * f - (f < 1 ? .05 : 0), f < 1 ? .3 : .3, .04)); if (k === 'collar') head.add(at(ring(.4, .07, v, 0, 0, 0), 0, -.22, -.05), ball(.1, '#ffd23c', 0, -.32, .36)); }
   return { root: g, head, at(x, y, z, ry = 0, s = 1) { g.position.set(x, y, z); g.rotation.y = ry; g.scale.setScalar(s); return this; }, move(t, speed = 10) { legs.forEach((l, i) => l.rotation.x = .6 * Math.sin(t * speed + (i % 3 ? 0 : Math.PI))); head.rotation.x = .1 * Math.sin(t * speed); return this; }, idle(t) { head.rotation.set(.08 * Math.sin(t * 2.3), .25 * Math.sin(t * 1.1), 0); return this; } };
 }
 
@@ -369,6 +383,15 @@ function resolve(story, words, dur) { // turn each shot's cue phrase into a star
   const sh = story.shots.map((s, i) => { let t = s.cue; if (typeof t === 'string') { const k = find(t, from); from = k + 1; t = Math.max(0, words[k].s - (s.lead ?? .06)); } return { ...s, i, start: i ? t + (s.delay || 0) : 0 }; });
   sh.forEach((s, i) => { s.end = i + 1 < sh.length ? sh[i + 1].start : dur; if (s.end <= s.start) throw Error(`Shot ${i} ("${s.cue}") has no length`); s.len = s.end - s.start; }); return sh;
 }
+// Picture of one character or animal on a transparent background, for character sheets.
+let PR;
+export async function portrait(o) {
+  if (!PR) { await new FontFace('Caption', 'url(/kit/assets/caption.woff2)').load().then(f => document.fonts.add(f)); PR = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); PR.shadowMap.enabled = true; PR.toneMapping = THREE.NeutralToneMapping; }
+  const { w = 500, h = 700, ry = 0, pose = 'idle', t = .35, face = 'happy', mouth = 0, box: B = [0, 2.75, 6.4], cam: [cx, cy] = [0, .1] } = o; PR.setSize(w, h, false); PR.setClearColor(0, 0);
+  const sc = new THREE.Scene(), k = new THREE.DirectionalLight('#fff3d6', 2.9); k.position.set(-6, 10, 12); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.bias = -.0006; k.shadow.normalBias = .04; Object.assign(k.shadow.camera, { left: -7, right: 7, top: 8, bottom: -4 }); sc.add(k, new THREE.HemisphereLight('#e6f0ff', '#c9b99a', 1.75));
+  let r; if (o.look) { const c = character(o.look); c.seed = 0; c.blink = false; c.pose(pose, t).face(face).mouth(mouth); c.flush(0); r = c.root; if (o.hold) c.hold(o.hold()); } else r = animal(...o.animal).root;
+  r.rotation.y = ry; sc.add(r); const H = B[2], cm = new THREE.PerspectiveCamera(18, w / h, .1, 200), d = H / 2 / Math.tan(Math.PI / 20); cm.position.set(B[0] + cx * d, B[1] + cy * d, d); cm.lookAt(B[0], B[1], 0); PR.render(sc, cm); return PR.domElement.toDataURL('image/png');
+}
 export async function boot(story, timing) {
   const [w, h] = story.size || [720, 1280], fps = story.fps || 30, dur = timing.duration, words = timing.words, env = timing.envelope || [];
   await new FontFace('Caption', 'url(/kit/assets/caption.woff2)').load().then(f => document.fonts.add(f));
@@ -379,7 +402,7 @@ export async function boot(story, timing) {
     if (S) { scene.remove(S.group); S.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isLight && o.shadow?.map) o.shadow.map.dispose(); }); }
     const s = shots[i], G = new THREE.Group(); cur = i; S = { group: G, chars: [], fx: [], shot: s, len: s.len, skyTurn: s.skyTurn, rng: rng(100 + i),
       add: (...o) => { o.flat().forEach(q => { if (q.update && q.root) { S.fx.push(q); G.add(q.root); } else G.add(q.root || q); }); return o[0]; },
-      cast: look => { const c = character(typeof look === 'string' ? story.cast[look] || (() => { throw Error('No cast member ' + look); })() : look); c.seed = (S.chars.length * .37 + i * .13) % 1; S.chars.push(c); G.add(c.root); return c; },
+      cast: look => { const c = character(typeof look === 'string' ? story.cast?.[look] || CAST[look]?.look || (() => { throw Error('No cast member ' + look); })() : look); c.seed = (S.chars.length * .37 + i * .13) % 1; S.chars.push(c); G.add(c.root); return c; },
       word: (q, n = 0) => { const c = norm(q); let k = 0; for (const x of words) if (x.s >= s.start - .1 && x.s < s.end && norm(x.w) === c && k++ === n) return x.s - s.start; throw Error(`Word "${q}" is not spoken in shot ${i} ("${s.cue}")`); } };
     setTime(S, s.time || story.time || 'day'); upd = s.stage(S) || (() => {}); scene.add(G); scene.fog = s.fog === false ? null : S.fog;
   }
@@ -402,12 +425,12 @@ export async function boot(story, timing) {
   // One word at a time. Scale curve is the reference's, frame for frame at 30 fps.
   const POP = [0, .08, .34, .62, .9, 1.17, 1.12, 1.07, 1.03, 1];
   // lowercase unless it is a name: names are words also seen with a capital mid-sentence, or listed in caption.names
-  const bare = q => q.replace(/[.,!?;:"“”…]+/g, ''), first = words.map((x, i) => !i || /[.!?]["”]?$/.test(words[i - 1].w)), names = new Set([...(story.caption?.names || []), ...words.filter((x, i) => !first[i] && /^[A-Z]/.test(bare(x.w))).map(x => bare(x.w))]);
+  const bare = q => q.replace(/[.,!?;:"“”…]+/g, ''), first = words.map((x, i) => !i || /[.!?]["”]?$/.test(words[i - 1].w)), names = new Set([...(story.caption?.names || []), ...Object.values(CAST).flatMap(q => q.name.split(' ')).filter(q => !/^(Mr|Maybe|Deal|Pause)/.test(q)), ...words.filter((x, i) => !first[i] && /^[A-Z]/.test(bare(x.w))).map(x => bare(x.w))]);
   const label = words.map((x, i) => { const q = bare(x.w); return first[i] && !names.has(q) && !/^I('|$)/.test(q) ? q.toLowerCase() : q; });
   function caption(T) {
     let k = -1; for (let i = 0; i < words.length; i++) if (words[i].s <= T + 1e-4) k = i; else break; if (k < 0) return; const x = words[k]; if (T > x.e + .55) return;
     const f = (T - x.s) * 30, i = Math.floor(f), sc = i >= POP.length - 1 ? 1 : lerp(POP[i], POP[i + 1], f - i); if (sc < .04) return;
     const o = story.caption || {}, tx = o.upper ? bare(x.w).toUpperCase() : label[k], fs = w * (o.size || .083); g.save(); g.font = `800 ${fs}px Caption`; const mw = g.measureText(tx).width, fit = Math.min(1, w * .86 / mw); g.translate(w / 2, h * (o.y || .67)); g.scale(sc * fit, sc * fit); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#0b0b08'; g.lineWidth = fs * .27; g.strokeText(tx, fs * .035, fs * .06); g.strokeText(tx, 0, 0); g.fillStyle = o.color || '#E7FD11'; g.fillText(tx, 0, 0); g.restore();
   }
-  return { frame, fps, dur, frames: Math.round(dur * fps), size: [w, h], shots: shots.map(s => ({ cue: s.cue, start: +s.start.toFixed(3), end: +s.end.toFixed(3), sfx: (s.sfx || []).map(q => { let t = q[1] || 0; if (typeof t === 'string') { const k = words.find(x => x.s >= s.start - .1 && norm(x.w) === norm(t)); if (!k) throw Error(`sfx word "${t}" not found in shot "${s.cue}"`); t = k.s - s.start; } return [q[0], +t.toFixed(3), q[2] ?? 1]; }), music: s.music, cut: s.cutSound })) };
+  return { frame, fps, dur, frames: Math.round(dur * fps), size: [w, h], shots: shots.map(s => ({ cue: s.cue, start: +s.start.toFixed(3), end: +s.end.toFixed(3), sfx: (s.sfx || []).map(q => { let t = q[1] || 0; if (typeof t === 'string') { const k = words.find(x => x.s >= s.start - .1 && norm(x.w) === norm(t)); if (!k) throw Error(`sfx word "${t}" not found in shot "${s.cue}"`); t = k.s - s.start; } return [q[0], +t.toFixed(3), q[2] ?? 1]; }), music: s.music })) };
 }

@@ -5,20 +5,40 @@ Only the first three lines are required. Everything else has a default.
 ```
 /roblox-story-video
 SCRIPT: (one sentence per line, exactly as it should be spoken)
-MAIN CHARACTER: name, age feel, hair, shirt colour, one accessory
+MAIN CHARACTER: a cast name (Pip, Dash...) or name, age feel, hair, shirt colour, one accessory
 HIDDEN DETAIL: what sits in the first shot that the ending reveals
 
 WORLD: place + one giant or magic object + main colour
-OTHER CHARACTERS: name - look - one funny trait (one line each)
+OTHER CHARACTERS: cast names, or name - look - one funny trait (one line each)
 MUST SHOW: line -> what I want to see (only where you have a clear picture)
 SIGNS: exact words on shops, boards or props
 MOOD CHANGES: where it turns tense, sad or happy
+MUSIC DROP: the line where everything goes quiet (default: the failure)
 VOICE: my recording attached / child / woman / man / which character speaks which line
 MUSIC: default / file attached / none
 CALL TO ACTION: exact line and where it goes, or "none"
 FORMAT: length, 720 or 1080, caption colour if not yellow-green
 DO NOT: anything to avoid
 ```
+
+## Ready-made cast
+
+People: Pip (narrator), Mina, Dash, Zara, Mum, Dad, Nani, Gramps, Prof. Maybe, Chef Bo, Mr. Deal, Officer Pause. Animals: Biscuit (dog), The Boss (chicken), Moti (cat), Gerald (frog). Looks, voices and habits are fixed, so a series stays consistent. Change one thing for a video by saying so: "Dad, but in pyjamas".
+
+## Shortest brief that works
+
+```
+/roblox-story-video
+SCRIPT: ...
+MAIN CHARACTER: Pip
+HIDDEN DETAIL: ...
+```
+
+## Two story shapes
+
+**Tall tale (like the reference):** strange rule, stakes, how it works, list that gets sillier, failure and quiet, reveal hidden in shot one.
+
+**Everyday myth (the owner's own format):** at least 45 s. Opens on a warning such as "you should not have done this", Gramps states the myth, Prof. Maybe proves it badly, Dash tests it, Mr. Deal sells the cure, it goes wrong, quiet, a pointless payoff, then an unfinished last line that runs into the first line. Say plainly in the video or caption that it is a myth if someone could copy it and get hurt.
 
 ## Script rules that make the video better
 

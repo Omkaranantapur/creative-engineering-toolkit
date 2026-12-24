@@ -1,5 +1,7 @@
 <!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/","kit":"/kit/scripts/kit.js"}}</script>
 <script type="module">
-import { boot } from 'kit';
+import { boot, portrait, CAST, item } from 'kit'; import { ANIMALS } from '/kit/scripts/cast.js';
+window.castInfo = { people: CAST, animals: ANIMALS }; window.portraitOf = o => portrait({ ...o, look: o.who && CAST[o.who].look, animal: o.pet && ANIMALS[o.pet].animal, hold: o.prop ? () => { const g = item(o.prop); g.position.set(0, -.5, .35); g.scale.multiplyScalar(.8); return g; } : null });
+if (location.hash === '#cast') window.ok = 1; else
 try { const story = (await import('/project/story.js')).default, timing = await (await fetch('/project/build/timing.json')).json(); window.V = await boot(story, timing); window.grab = (n, q = .93) => V.frame(n).toDataURL('image/jpeg', q); window.ok = 1; } catch (e) { window.err = String(e.stack || e); }
 </script>

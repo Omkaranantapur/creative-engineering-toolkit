@@ -1,4 +1,4 @@
-// node render.mjs <project> plan | stills 0,1.5,3 | sheet | video [from to]
+// node render.mjs <project> plan | stills 0,1.5,3 | sheet | video [from to] | cast [name,name] (character pictures, needs no story)
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn, execFileSync } from 'node:child_process'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const [, , proj, mode = 'plan', ...arg] = process.argv, P = path.resolve(proj), KIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), B = path.join(P, 'build'); fs.mkdirSync(B, { recursive: true });
 const NM = path.join(P, 'node_modules'), { chromium } = createRequire(path.join(P, 'x.js'))('playwright-core');
@@ -7,8 +7,13 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
 await new Promise(r => srv.listen(0, '127.0.0.1', r));
 const root = process.env.PLAYWRIGHT_BROWSERS_PATH || '/opt/pw-browsers', cand = fs.existsSync(root) ? fs.readdirSync(root).flatMap(d => [`${root}/${d}/chrome-headless-shell-linux64/chrome-headless-shell`, `${root}/${d}/chrome-linux64/chrome`, `${root}/${d}/chrome-linux/chrome`]).filter(f => fs.existsSync(f)) : [];
 const b = await chromium.launch({ executablePath: process.env.CHROME || cand[0], args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const pg = await b.newPage(); pg.on('console', m => m.type() === 'error' && console.error('page:', m.text())); await pg.goto(`http://127.0.0.1:${srv.address().port}/kit/scripts/page.html`);
+const pg = await b.newPage(); pg.on('console', m => m.type() === 'error' && console.error('page:', m.text())); await pg.goto(`http://127.0.0.1:${srv.address().port}/kit/scripts/page.html${mode === 'cast' ? '#cast' : ''}`);
 await pg.waitForFunction('window.ok||window.err', null, { timeout: 120000 }); const err = await pg.evaluate('window.err'); if (err) { console.error(err); process.exit(1); }
+if (mode === 'cast') { // transparent PNGs: 4 turns, 4 faces, 3 poses each
+  const D = path.join(B, 'cast'); fs.mkdirSync(D, { recursive: true }); const shot = async (f, o) => fs.writeFileSync(path.join(D, f + '.png'), Buffer.from((await pg.evaluate(o => portraitOf(o), o)).split(',')[1], 'base64')), all = await pg.evaluate('castInfo'); fs.writeFileSync(path.join(D, 'cast.json'), JSON.stringify(all, null, 1));
+  for (const k of arg[0] ? arg[0].split(',') : Object.keys(all.people)) { const c = all.people[k]; for (const [n, ry] of [['front', 0], ['three', .7], ['side', 1.571], ['back', 3.142]]) await shot(`${k}_${n}`, { who: k, ry, face: c.faces[0], w: n === 'three' ? 1240 : 620, h: n === 'three' ? 1600 : 800, box: [0, 2.95, 7] }); for (const f of c.faces) await shot(`${k}_face_${f}`, { who: k, face: f, mouth: f === 'happy' ? .7 : 0, w: 420, h: 420, box: [0, 4.95 * (c.look.size || 1), 3.4 * (c.look.size || 1)], cam: [0, 0] }); for (const [i, q] of c.poses.entries()) await shot(`${k}_pose${i}`, { who: k, pose: q, ry: [.35, -.35, .2][i], face: c.faces[i], w: 760, h: 820, box: [0, 3.2, 8.2], prop: i === 0 ? c.prop : null }); }
+  if (!arg[0]) for (const k of Object.keys(all.animals)) await shot(k, { pet: k, ry: .55, w: 520, h: 520, box: [0, 1.25, 3.4] });
+  console.log(D); await b.close(); srv.close(); process.exit(0); }
 const V = await pg.evaluate('({fps:V.fps,dur:V.dur,frames:V.frames,shots:V.shots,size:V.size})'); fs.writeFileSync(path.join(B, 'plan.json'), JSON.stringify(V, null, 1));
 const grab = async n => Buffer.from((await pg.evaluate(n => grab(n), n)).split(',')[1], 'base64');
 if (mode === 'plan') { V.shots.forEach((s, i) => console.log(String(i).padStart(2), s.start.toFixed(2).padStart(7), (s.end - s.start).toFixed(2).padStart(5) + 's', s.cue)); console.log(V.shots.length, 'shots,', V.dur.toFixed(1), 's, average', (V.dur / V.shots.length).toFixed(2), 's per shot'); }

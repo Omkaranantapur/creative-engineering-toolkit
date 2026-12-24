@@ -105,9 +105,9 @@ One dominant world colour, a blue sky against it, and saturated clothes. Pick a 
 
 - One young, bright voice, close and dry, median pitch about 218 Hz. Even tone, slight lift on the odd detail. A second voice speaks only a line or two.
 - Loudness -14.2 LUFS, true peak -2.7 dB, range 2.5 LU: loud and level.
-- Music sits far under the voice, by level roughly 15 dB down between words. It is light and continuous, thins almost to silence at the failure (87-88 s and 91 s, about -35 to -40 dB) and returns for the reveal.
-- Low-frequency hits are about 60% stronger at cuts than at random moments, so effects land on many cuts.
-- Nearly mono: music and voice stay in the centre.
+- Music and effects together sit about 13 dB under the voice, steady, and fall about 9 dB for the failure (84-92 s).
+- The music is one short plucked loop. Full breakdown and rules: [music.md](music.md).
+- Effects follow words and actions, not cuts. They are no more common near a cut than anywhere else.
 
 ## 10. Picture quality
 
@@ -116,4 +116,4 @@ One dominant world colour, a blue sky against it, and saturated clothes. Pick a 
 
 ## 11. How sure each point is
 
-Measured: size, frame rate, cuts, zoom per shot, caption colour, position and scale curve, palettes, loudness, voice pitch, words. Judged by eye: lens feel, acting, set design. Not established: the exact font, the software used, the instruments and the tempo of the music (too quiet under the voice to read reliably). Sound was measured and transcribed, not heard by ear.
+Measured: size, frame rate, cuts, zoom per shot, caption colour, position and scale curve, palettes, loudness, voice pitch, words. Judged by eye: lens feel, acting, set design. Measured after separating the voice from the rest: tempo, loop length, level, effect timing. Not established: the exact font, the software used, the exact instrument. Sound was measured and transcribed, not heard by ear.

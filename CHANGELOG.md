@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-24
+- roblox-story-video: added a ready cast of twelve people and four animals, a measured music guide (`references/music.md`) and a new music engine; corrected the earlier music and effect notes in ref-011.
 - Added ref-011 (blocky toy-world story), the `roblox` shortcut and `skills/roblox-story-video`: style sheet, brief template and a tested Three.js kit with voice, captions and sound.
 - Added ref-010 (`viral-type`): fast typography reel with SFX cue times; new moves in MOVES.md.
 - Added references/MOVES.md: move library and joining rules across ref-001 to ref-009.

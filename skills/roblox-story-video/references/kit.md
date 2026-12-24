@@ -35,7 +35,9 @@ The frame is narrow. Visible width = 1.125 x distance x tan(fov / 2):
 Distances are to the subject, not to the origin: subtract the subject's own z. Push in 5-15% per second; use `snap` for punchlines.
 
 ## Characters
-Look: `skin shirt accent print under pants shoes sole hair hairColor brow eyes lashes freckles glasses beard mustache hat hatColor belt cape sash necklace skirt sleeve longSleeves gloves size`
+**Ready cast** (`scripts/cast.js`, picture in `assets/cast.webp`): pip mina dash zara mum dad nani gramps professor chef shopkeeper officer. Use `S.cast('pip')` with no setup. Each entry has a role, a comic rule, a voice for `voices.json`, a prop, and its usual poses and faces: stay inside the rule. A story's own `cast` entry with the same name wins; to change one detail use `{ ...K.CAST.dad.look, shirt: '#fff' }`. Animals: `import { ANIMALS } from '/kit/scripts/cast.js'`, then `K.animal(...ANIMALS.biscuit.animal)`: biscuit boss moti gerald. `node render.mjs <folder> cast` makes transparent pictures of them all.
+
+Look: `skin shirt accent print under pants shoes sole hair hairColor brow eyes lashes freckles glasses beard mustache hat hatColor belt cape sash necklace skirt sleeve longSleeves gloves coat pocket badge tie shawl backpack shades goggles earrings bow bindi size`
 - print: star, bolt, heart, stripes, jacket, overalls, apron, suit, or a number as text
 - hair: none, short, spiky, swept, curly, bob, long, bun, ponytail, pigtails
 - hat: tophat, straw, fedora, cap, beanie, crown, chef, helmet
@@ -59,6 +61,8 @@ Times: day, sunset, night, gloomy, gold.
 drift, snow, burst, confetti, splash, puff, explosion (adds flash and shake), glint, rays. The ones with a start time take it first: `fx.puff(t0, [x,y,z], {size})`.
 
 ## Sound
-`sfx: [['pop', .2, .8], ['splash', 'one', 1]]`: name, seconds into the shot or a spoken word, volume. Names: whoosh pop tick ding coin sparkle boom thud splash boing slide_down slide_up crunch rustle footstep burp cheer suspense fail tada scratch meow. Every third cut gets a faint whoosh by itself; `cutSound: false` stops it.
+`sfx: [['pop', .2, .8], ['splash', 'one', 1]]`: name, seconds into the shot or a spoken word, volume. Nothing is added automatically.
 
-`music`: playful, tense, warm, party, none. Holds until changed.
+Names: whoosh pop tick ding chime coin cash sparkle boom thud splash boing zap gulp slide_down slide_up crunch rustle footstep burp cheer applause crickets suspense fail tada scratch meow.
+
+`music`: playful, party, tense, warm, thin (about 10 dB down, one voice), none. Holds until changed. Read [music.md](music.md) before choosing.
