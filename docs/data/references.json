@@ -811,6 +811,55 @@
       "avoid": "The footage, people, brand, mascot, screenshots, voice and script.",
       "notes": "Full breakdown in references/ref-018.md",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-019",
+      "title": "Typography film with 3D portal and mascot logo",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-019.md",
+      "type": "motion",
+      "tags": [
+        "typography",
+        "motion-graphics",
+        "voice-over",
+        "3d",
+        "sfx"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "letter reveal on sketch paper"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "3D tunnel and typewriter"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "fly through into room"
+        },
+        {
+          "t": "0:08",
+          "s": 8,
+          "note": "headline pop with card stacks and echo rows"
+        },
+        {
+          "t": "0:11",
+          "s": 11,
+          "note": "giant letters, tiles feed the word"
+        },
+        {
+          "t": "0:17",
+          "s": 17,
+          "note": "eye morphs into logo"
+        }
+      ],
+      "copy": "Type that drives transitions, fly-through scene changes, card stacks, echo rows, typing and deleting, mascot-to-logo morph.",
+      "avoid": "Studio name, logo, eyes mascot, photos, renders, voice and script.",
+      "notes": "Full breakdown in references/ref-019.md",
+      "added": "2026-12-25"
     }
   ]
 }

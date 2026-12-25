@@ -40,6 +40,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `book-shelf` | ref-016 |
 | `three-steps` | ref-017 |
 | `voice-story` | ref-018 |
+| `portal-type` | ref-019 |
 
 ## Using a shortcut
 

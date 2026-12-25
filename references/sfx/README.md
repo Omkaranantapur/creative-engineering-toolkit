@@ -19,6 +19,9 @@ Original sounds made by `scripts/make_sfx.py`, modelled on the pitch and click t
 | `shutter-burst.wav` | fast photo swaps | ref-018: 0-1.9, 27.8-29.1 |
 | `neg-flash.wav` | negative flash cut | ref-018: 3.6, 17.2, 32.4 |
 | `count-up.wav` | a figure racing upward | ref-018: 25.6-27.3 |
+| `card-stack.wav` | cards landing one on another | ref-019: 8.3-9.4 |
+| `glint-rise.wav` | rising sparkle under big type | ref-019: 13.3-14.2 |
+| `morph-chirp.wav` | rubber stretch and splash | ref-019: 16.6-18.1 |
 | `riser.wav` | build before a big cut (extra, not from ref-012) | none |
 
 `all-sounds-preview.wav` plays them all in the order listed.

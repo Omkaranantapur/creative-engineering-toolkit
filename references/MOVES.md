@@ -66,6 +66,13 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | DA-8 | Number counts up over footage, label tucks under | 018 | 1.5 | shot → figure | no |
 | GR-11 | 3x3 footage wall, centre cell holds the words | 018 | 1 | words → wall → shot | no |
 
+| TR-21 | Dive into the light at a tunnel's end, next scene grows inside | 019 | 0.4 | 3D tunnel → room | no |
+| TR-22 | Text rows fill with picture from the centre out | 019 | 0.7 | huge type → full picture | no |
+| TR-23 | Screen-high letters race past as a wipe | 019 | 0.35 | picture → blank paper | no |
+| TX-2 | Type, delete, and feed picture tiles into the next word | 019 | 1 | scattered words → one word | no |
+| GR-12 | Cards stack above and below a growing headline | 019 | 1.2 | blank → headline with cards | no |
+| LO-1 | Mascot eye stretches into the first letter of the logo | 019 | 0.7 | character → logo | no |
+
 ## Data and layout
 
 | ID | Move | From | Time (s) | In → Out | Built |

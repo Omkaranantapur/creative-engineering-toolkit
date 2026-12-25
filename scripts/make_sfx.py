@@ -89,6 +89,12 @@ SOUNDS = {
                                                            (0, .5, click(17500, 1200))]))
                           for x in (1.45 * (.5 - np.cos(np.pi * np.linspace(0, 1, 26)) / 2) * .4
                                     + 1.45 * np.linspace(0, 1, 26) * .6)]),
+    "card-stack": mix(1.1, [(a, g, mix(.12, [(0, 1, swell(.09, 1500, 9000, .06)), (.07, .8, tone(140, .05, .012))]))
+                            for a, g in ((0, 1), (.21, .9), (.42, .8), (.68, .65))]),
+    "glint-rise": mix(1.1, [(i * .13, .5 + .1 * i, tone(2600 * 1.16 ** i, .35, .07)) for i in range(6)]),
+    "morph-chirp": mix(.9, [(0, .9, env(np.sin(2 * np.pi * (300 * t(.45) + 2400 * t(.45) ** 2)), .3, .02)),
+                            (.45, 1, click(3000, 2000, .05)), (.45, .8, tone(180, .15, .04))]
+                       + [(.5 + i * .05, .4, tone(f, .25, .05)) for i, f in enumerate((5200, 6400, 7800, 9300))]),
 }
 LEVEL = {"soft-tap": .5, "chord-pop": .6, "ping-ticks": .6, "soft-whoosh": .3, "bike-bell": .35}
 
