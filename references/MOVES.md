@@ -73,6 +73,13 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | GR-12 | Cards stack above and below a growing headline | 019 | 1.2 | blank → headline with cards | no |
 | LO-1 | Mascot eye stretches into the first letter of the logo | 019 | 0.7 | character → logo | no |
 
+| TR-24 | Soft colour tide rises and covers the screen | 020 | 0.2 | light → colour | no |
+| TR-25 | Button shrinks to a dot and takes the scene to white | 020 | 0.5 | UI → headline | no |
+| TR-26 | Pill morphs into a list of rows | 020 | 0.4 | input → results | no |
+| TR-27 | Dashed path draws and the camera follows it to the next card | 020 | 1 | card → card | no |
+| TX-3 | Flow text: word float-in, blur swap, morph to the next line | 020 | 0.2-0.4 | any | no |
+| GR-13 | App tiles pop in a ring round a headline, big blurred ones in front | 020 | 0.5 | headline → ring | no |
+
 ## Data and layout
 
 | ID | Move | From | Time (s) | In → Out | Built |

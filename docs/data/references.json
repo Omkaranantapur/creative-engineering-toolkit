@@ -860,6 +860,55 @@
       "avoid": "Studio name, logo, eyes mascot, photos, renders, voice and script.",
       "notes": "Full breakdown in references/ref-019.md",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-020",
+      "title": "Flow text product demo",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-020.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "typography",
+        "flow-text",
+        "product-ui",
+        "sfx"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "word float-in and blur beat"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "blue tide wipe and typing"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "smear zoom and cursor"
+        },
+        {
+          "t": "0:11",
+          "s": 11,
+          "note": "orbit icons"
+        },
+        {
+          "t": "0:15",
+          "s": 15,
+          "note": "path connector"
+        },
+        {
+          "t": "0:18",
+          "s": 18,
+          "note": "pill to list morph and logo"
+        }
+      ],
+      "copy": "Text that always flows between lines and scenes, UI elements as transitions, soft blur swaps.",
+      "avoid": "Product name, logo, avatar, handle, interface copy and music.",
+      "notes": "Full breakdown in references/ref-020.md",
+      "added": "2026-12-25"
     }
   ]
 }

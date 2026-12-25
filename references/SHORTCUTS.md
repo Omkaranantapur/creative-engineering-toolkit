@@ -41,6 +41,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `three-steps` | ref-017 |
 | `voice-story` | ref-018 |
 | `portal-type` | ref-019 |
+| `flow-text` | ref-020 |
 
 ## Using a shortcut
 

@@ -22,6 +22,9 @@ Original sounds made by `scripts/make_sfx.py`, modelled on the pitch and click t
 | `card-stack.wav` | cards landing one on another | ref-019: 8.3-9.4 |
 | `glint-rise.wav` | rising sparkle under big type | ref-019: 13.3-14.2 |
 | `morph-chirp.wav` | rubber stretch and splash | ref-019: 16.6-18.1 |
+| `click-ripple.wav` | a click with a ring | ref-020: 5.6, 9.6 |
+| `tile-pops.wav` | icons popping in | ref-020: 11.6-12.7 |
+| `notify-ding.wav` | results or messages arriving | ref-020: 18.7-19.0 |
 | `riser.wav` | build before a big cut (extra, not from ref-012) | none |
 
 `all-sounds-preview.wav` plays them all in the order listed.
