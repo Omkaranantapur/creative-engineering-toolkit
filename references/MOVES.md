@@ -80,6 +80,13 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | TX-3 | Flow text: word float-in, blur swap, morph to the next line | 020 | 0.2-0.4 | any | no |
 | GR-13 | App tiles pop in a ring round a headline, big blurred ones in front | 020 | 0.5 | headline → ring | no |
 
+| CAM-4 | Pin stays centred while the map style cuts under it | 021 | 0.3 each | map → card | no |
+| TR-28 | Pixel dot fills frame, flashes, returns as a new world | 021 | 1 | photo → dot → scene | no |
+| TR-29 | Dot grid turns to mosaic, then sharpens into a photo | 021 | 0.2 | pattern → photo | no |
+| TR-30 | UI card holds while the world behind it swaps | 021 | 0.4 | scene → scene | no |
+| TR-31 | Black ticker rows fill the frame, then peel off | 021 | 0.6 | icons → person | no |
+| TX-4 | Giant type crash, then next word rebuilds from squashed letters | 021 | 0.45 | word → word | no |
+
 ## Data and layout
 
 | ID | Move | From | Time (s) | In → Out | Built |

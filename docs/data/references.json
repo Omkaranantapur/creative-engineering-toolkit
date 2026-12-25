@@ -909,6 +909,55 @@
       "avoid": "Product name, logo, avatar, handle, interface copy and music.",
       "notes": "Full breakdown in references/ref-020.md",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-021",
+      "title": "One-dot story reel: montage, type and morphs",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-021.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "typography",
+        "voice-over",
+        "montage",
+        "sfx"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "cursor, typing and giant type crash"
+        },
+        {
+          "t": "0:02",
+          "s": 2,
+          "note": "pixel full stop becomes a world"
+        },
+        {
+          "t": "0:11",
+          "s": 11,
+          "note": "pin-lock map cuts"
+        },
+        {
+          "t": "0:17",
+          "s": 17,
+          "note": "blueprint circles and type cards"
+        },
+        {
+          "t": "0:22",
+          "s": 22,
+          "note": "dot grid to face and interface chain"
+        },
+        {
+          "t": "0:39",
+          "s": 39,
+          "note": "dot mascot, comma and the final word"
+        }
+      ],
+      "copy": "One hero shape across the film, morphs and match cuts, fast montage against slow holds, highlight and ticker type.",
+      "avoid": "Footage, people, news clips, brands, mascot, game artwork, wallpaper, banknotes, voice and script.",
+      "notes": "Full breakdown in references/ref-021.md",
+      "added": "2026-12-25"
     }
   ]
 }

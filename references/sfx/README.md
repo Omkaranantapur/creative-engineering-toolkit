@@ -25,6 +25,9 @@ Original sounds made by `scripts/make_sfx.py`, modelled on the pitch and click t
 | `click-ripple.wav` | a click with a ring | ref-020: 5.6, 9.6 |
 | `tile-pops.wav` | icons popping in | ref-020: 11.6-12.7 |
 | `notify-ding.wav` | results or messages arriving | ref-020: 18.7-19.0 |
+| `pixel-blips.wav` | pixel or game-style moment | ref-021: 2.2-3.3 |
+| `scan-glitch.wav` | detection box and report typing | ref-021: 22.7-24.4 |
+| `toggle-snap.wav` | switch or button press | ref-021: 20.0, 28.3 |
 | `riser.wav` | build before a big cut (extra, not from ref-012) | none |
 
 `all-sounds-preview.wav` plays them all in the order listed.

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-25
+- Added ref-021 (`dot-story`): one-dot story reel; three new sound effects.
 - Added ref-020 (`flow-text`): flow text product demo; three new sound effects.
 - Added ref-019 (`portal-type`): typography film with 3D portal and logo morph; three new sound effects.
 - Added ref-018 (`voice-story`): voice-led daily edit; style word `voiceover`; three new sound effects.
