@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-25
+- Added ref-018 (`voice-story`): voice-led daily edit; style word `voiceover`; three new sound effects.
 - Added ref-017 (`three-steps`): blue 3D explainer.
 - Added ref-016 (`book-shelf`): 3D shelf selector.
 - Added ref-015 (`card-globe`): 3D card fly-through into a globe.

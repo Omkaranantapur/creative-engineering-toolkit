@@ -16,6 +16,9 @@ Original sounds made by `scripts/make_sfx.py`, modelled on the pitch and click t
 | `bass-hit.wav` | section starts and hard cuts | ref-014: 0.6, 5.5, 7.13 |
 | `fast-pulse.wav` | fast phase (2 s, repeat as needed) | ref-014: 13.6-18.6 |
 | `end-hit.wav` | last line or logo | ref-014: 20.2 |
+| `shutter-burst.wav` | fast photo swaps | ref-018: 0-1.9, 27.8-29.1 |
+| `neg-flash.wav` | negative flash cut | ref-018: 3.6, 17.2, 32.4 |
+| `count-up.wav` | a figure racing upward | ref-018: 25.6-27.3 |
 | `riser.wav` | build before a big cut (extra, not from ref-012) | none |
 
 `all-sounds-preview.wav` plays them all in the order listed.

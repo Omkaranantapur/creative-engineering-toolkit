@@ -762,6 +762,55 @@
       "avoid": "Do not reuse the logos or figures; do not copy the spelling and mirrored-text mistakes.",
       "notes": "Keywords and timeline in references/ref-017.md. Source audio was silent.",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-018",
+      "title": "Voice-led creator story: daily edit with motion graphics",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-018.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "voice-over",
+        "daily-edit",
+        "captions",
+        "sfx"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "photo burst opener and word wall"
+        },
+        {
+          "t": "0:10",
+          "s": 10,
+          "note": "name callout and big year"
+        },
+        {
+          "t": "0:17",
+          "s": 17,
+          "note": "negative flash into tilted page zoom"
+        },
+        {
+          "t": "0:25",
+          "s": 25,
+          "note": "number counter"
+        },
+        {
+          "t": "1:09",
+          "s": 69,
+          "note": "phone rise and chat pops"
+        },
+        {
+          "t": "1:13",
+          "s": 73,
+          "note": "glow call to action"
+        }
+      ],
+      "copy": "Voice leads every cut, word-by-word captions, black/white beats, negative flash cuts, page zoom, counter.",
+      "avoid": "The footage, people, brand, mascot, screenshots, voice and script.",
+      "notes": "Full breakdown in references/ref-018.md",
+      "added": "2026-12-25"
     }
   ]
 }

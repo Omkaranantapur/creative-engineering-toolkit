@@ -12,6 +12,7 @@ One word that loads a whole style. The owner types it after the skill name, with
 | `motion` | motion graphics, mg | `motion-graphics` | Reels built from shapes, maps, charts and cut-outs |
 | `animated` | animation, animated reel | `animated-reel` | Drawn or illustrated reels with characters or scenes |
 | `roblox` | roblox style, blocky, toy world | `roblox` | Blocky 3D story videos, built with skills/roblox-story-video (read its SKILL.md) |
+| `voiceover` | vo, voice over, daily edit | `voice-over` | Edits cut to a recorded voice |
 | `maps` | map, globe | `map` | Map and globe moves |
 | `charts` | graph, data | `data-viz` | Charts and figures |
 
@@ -38,6 +39,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `card-globe` | ref-015 |
 | `book-shelf` | ref-016 |
 | `three-steps` | ref-017 |
+| `voice-story` | ref-018 |
 
 ## Using a shortcut
 

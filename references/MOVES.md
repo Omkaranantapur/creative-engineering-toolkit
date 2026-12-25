@@ -60,6 +60,12 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | GR-9 | Spine turns to cover, row slides so it stays centred | 016 | 0.45 | spine row → focused item | no |
 | TR-18 | Lines from list rows meet at one icon that spins | 017 | 1.1 | list → single channel | no |
 
+| TR-19 | Negative flash: inverted frames, near black, new shot | 018 | 0.15 | any shot → any shot | no |
+| TR-20 | Tilted screen capture zooms until its video fills the frame | 018 | 2 | page → footage | no |
+| TX-1 | Word-by-word caption that sharpens from blur, on the voice | 018 | 0.2 per word | any | no |
+| DA-8 | Number counts up over footage, label tucks under | 018 | 1.5 | shot → figure | no |
+| GR-11 | 3x3 footage wall, centre cell holds the words | 018 | 1 | words → wall → shot | no |
+
 ## Data and layout
 
 | ID | Move | From | Time (s) | In → Out | Built |

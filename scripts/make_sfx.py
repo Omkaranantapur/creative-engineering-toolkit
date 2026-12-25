@@ -80,6 +80,15 @@ SOUNDS = {
                    + [(0, g, tone(f, 1.8, .55)) for f, g in
                       ((1721, .25), (3050, .3), (4194, .22), (7340, .1))]),
     "riser": mix(1.2, [(0, 1, swell(1.2, 150, 2500, 1.15))]),
+    "shutter-burst": mix(1.2, [(i * .125, 1 if i % 3 == 0 else .7,
+                                mix(.08, [(0, 1, click(4500, 3000)), (.022, .8, click(17500, 1200))]))
+                               for i in range(9)]),
+    "neg-flash": mix(.5, [(0, .8, swell(.3, 3000, 18000, .26)), (.26, 1, click(17000, 1500, .08)),
+                          (.26, .9, tone(60, .24, .07))]),
+    "count-up": mix(1.6, [(x, .5 + .5 * x / 1.45, mix(.06, [(0, 1, tone(2400 + 700 * x, .06, .008)),
+                                                           (0, .5, click(17500, 1200))]))
+                          for x in (1.45 * (.5 - np.cos(np.pi * np.linspace(0, 1, 26)) / 2) * .4
+                                    + 1.45 * np.linspace(0, 1, 26) * .6)]),
 }
 LEVEL = {"soft-tap": .5, "chord-pop": .6, "ping-ticks": .6, "soft-whoosh": .3, "bike-bell": .35}
 

@@ -19,5 +19,6 @@ build/
 *.mp4
 *.mov
 *.wav
+!references/sfx/*.wav
 *.blend1
 .DS_Store
