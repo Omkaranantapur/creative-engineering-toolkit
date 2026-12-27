@@ -14,6 +14,7 @@ One word that loads a whole style. The owner types it after the skill name, with
 | `roblox` | roblox style, blocky, toy world | `roblox` | Blocky 3D story videos, built with skills/roblox-story-video (read its SKILL.md) |
 | `voiceover` | vo, voice over, daily edit | `voice-over` | Edits cut to a recorded voice |
 | `maps` | map, globe | `map` | Map and globe moves |
+| `showreel` | reel, portfolio reel | `showreel` | Many short pieces joined into one fast reel |
 | `charts` | graph, data | `data-viz` | Charts and figures |
 
 ## Single references
@@ -44,6 +45,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `flow-text` | ref-020 |
 | `dot-story` | ref-021 |
 | `one-ball` | ref-022 |
+| `dot-rider` | ref-023 |
 
 ## Using a shortcut
 

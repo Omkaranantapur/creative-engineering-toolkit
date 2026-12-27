@@ -93,6 +93,15 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | GR-14 | Variants swap every 3 frames with single negative frames | 022 | any | any footage | no |
 | GR-15 | Lime scan line upgrades a print from draft to sharp | 022 | 0.5 | draft → final | no |
 
+| TR-30 | Small dot travels to the next scene's focal point, stretching with speed | 023 | 0.4 | any → any | no |
+| TR-31 | Invert strobe: colours swap on 2-5 frame beats | 023 | 0.2-0.8 | title → title | no |
+| TR-32 | Caret swells into a block and takes the screen | 023 | 0.15 | typed word → colour scene | no |
+| TR-33 | Dive into one tile of a board until it is the next scene | 023 | 0.5 | mosaic → detail | no |
+| TR-34 | Window grows between two letters and pushes them off | 023 | 0.4 | letter pair → photo | no |
+| TX-5 | Fixed word, the word beside it flips | 023 | 0.3 each | line → line | no |
+| TX-6 | One digit added per beat, type shrinking to fit | 023 | 0.2 each | blank → year or number | no |
+| GR-16 | Rounded chip slams down from oversize | 023 | 0.35 | colour → chip | no |
+
 ## Data and layout
 
 | ID | Move | From | Time (s) | In → Out | Built |

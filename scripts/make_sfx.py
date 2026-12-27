@@ -116,6 +116,9 @@ SOUNDS = {
                               for i in range(9)] + [(0, .8, tone(70, .3, .09))]),
     "upscale-sweep": mix(.7, [(0, .6, band(.6, 3000, 11000) * (t(.6) / .6) ** 2 * np.clip((.6 - t(.6)) * 20, 0, 1)),
                               (.55, 1, tone(1760, .14, .04))]),
+    "dot-flick": mix(.3, [(0, .7, swell(.22, 1500, 9000, .16)), (.17, 1, tone(1480, .12, .02))]),
+    "tick-run": mix(1.5, [(i * .188, 1 if i % 4 == 0 else .6, click(12000, 4000, .03)) for i in range(8)]),
+    "mark-snap": mix(.7, [(0, .8, click(3000, 2200, .03)), (.01, 1, tone(98, .6, .16)), (.06, .3, tone(2093, .5, .12))]),
 }
 LEVEL = {"soft-tap": .5, "chord-pop": .6, "ping-ticks": .6, "soft-whoosh": .3, "bike-bell": .35}
 
