@@ -46,6 +46,7 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `dot-story` | ref-021 |
 | `one-ball` | ref-022 |
 | `dot-rider` | ref-023 |
+| `truck-art` | ref-024 |
 
 ## Using a shortcut
 

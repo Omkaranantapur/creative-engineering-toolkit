@@ -140,6 +140,23 @@ Give each cut or text change one hit, within 0.1 s. Use clicks for fast swaps, a
 | ST-5 | Locked camera, day flickers, pile shrinks | 011 | 4 | big → small | no |
 | ST-6 | Music and motion stop at the failure | 011 | 1-2 | busy → silent | yes |
 
+## Truck-art poster (12 fps)
+
+| ID | Move | From | Time (s) | In → Out | Built |
+|---|---|---|---|---|---|
+| TA-1 | Counter-scrolling ornament borders | 024 | whole shot | any → framed stage | no |
+| TA-2 | Speed-smear drive-in with colour strobe | 024 | 0.6 | empty stage → subject held | no |
+| TA-3 | Headlight flicker and idle creep on a hold | 024 | 1-3 | held subject → same | no |
+| TA-4 | Zoom-blur punch, crash zoom-out from a sign | 024 | 0.4 | wide → detail → scene | no |
+| TA-5 | Hard cut to blur, rack into focus | 024 | 0.5 | any → first-person shot | no |
+| TA-6 | Beat colour strobe on a locked layout | 024 | 1 | one palette → several → one | no |
+| TA-7 | Same word, new script every frame | 024 | 0.9 | one word → title | no |
+| TA-8 | Glow title slam, scene dims | 024 | 0.1 in | busy scene → title | no |
+| TA-9 | Whip-up exit into a new set | 024 | 0.25 | title → character stage | no |
+| TA-10 | Word behind subject with downward echo stack | 024 | 1-1.4 | stage with character → same, new word | no |
+| TA-11 | Palette-swap cut, layout stays | 024 | 0.1 | card → card | no |
+| TA-12 | White flash, then one list line per frame | 024 | 0.7 | card → lineup | no |
+
 ## Joining rules
 
 1. **Carry one thing across** every join: a shape, a line, a colour, a direction or a lens. If nothing carries, use TR-1.

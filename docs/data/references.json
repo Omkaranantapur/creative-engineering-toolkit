@@ -1067,6 +1067,62 @@
       "avoid": "Brands, logos, mascots, photos, app screens, copy, song and maker's name.",
       "notes": "98-effect catalogue in references/ref-023.md",
       "added": "2026-12-27"
+    },
+    {
+      "id": "ref-024",
+      "title": "Truck-art tour announcement, 12 fps",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-024.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "animated-reel",
+        "typography",
+        "transitions",
+        "truck-art",
+        "announcement",
+        "sfx"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "counter-scroll borders and drive-in"
+        },
+        {
+          "t": "0:04",
+          "s": 4,
+          "note": "crash zoom-out from LED sign"
+        },
+        {
+          "t": "0:05",
+          "s": 5,
+          "note": "rack focus reveal"
+        },
+        {
+          "t": "0:07",
+          "s": 7,
+          "note": "beat strobe and multi-script word flip"
+        },
+        {
+          "t": "0:08",
+          "s": 8,
+          "note": "giant glow title slam"
+        },
+        {
+          "t": "0:11",
+          "s": 11,
+          "note": "city cards with echo stack"
+        },
+        {
+          "t": "0:14",
+          "s": 14,
+          "note": "flash and lineup stack"
+        }
+      ],
+      "copy": "12 fps stepped motion, scrolling ornament borders, beat colour strobes, fixed layout with swapping colour and words, word behind subject, echo stack.",
+      "avoid": "Act and artist names, on-screen copy, song, characters, the watermarked border art.",
+      "notes": "42-effect catalogue in references/ref-024.md",
+      "added": "2026-12-27"
     }
   ]
 }

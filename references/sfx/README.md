@@ -35,6 +35,7 @@ Original sounds made by `scripts/make_sfx.py`, modelled on the pitch and click t
 | `dot-flick.wav` | small object darting | ref-023: 7.5, 18.7 |
 | `tick-run.wav` | fast run of changes | ref-023: 0.9-6.9 |
 | `mark-snap.wav` | logo or mark locking | ref-023: 53.0 |
+| `word-strobe.wav` | one tick a frame under a fast word or colour flip (design idea, not heard in the clip) | ref-024: 7.75-8.6 |
 | `riser.wav` | build before a big cut (extra, not from ref-012) | none |
 
 `all-sounds-preview.wav` plays them all in the order listed.

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-27
+- Added ref-024 (`truck-art`): 12 fps tour announcement, 42-effect catalogue; twelve moves; one new sound effect.
 - Added ref-023 (`dot-rider`): 59 s brand showreel, 98-effect catalogue; style word `showreel`; three new sound effects.
 - Added ref-022 (`one-ball`): 43-effect match-cut reel with quality notes and process; four new sound effects.
 
