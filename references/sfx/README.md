@@ -28,6 +28,10 @@ Original sounds made by `scripts/make_sfx.py`, modelled on the pitch and click t
 | `pixel-blips.wav` | pixel or game-style moment | ref-021: 2.2-3.3 |
 | `scan-glitch.wav` | detection box and report typing | ref-021: 22.7-24.4 |
 | `toggle-snap.wav` | switch or button press | ref-021: 20.0, 28.3 |
+| `ball-thock.wav` | ball hit or bounce | ref-022: 0.4, 2.2, 10.1 |
+| `ball-flyby.wav` | object rushing the lens | ref-022: 1.6, 11.6 |
+| `collage-burst.wav` | many objects popping out | ref-022: 13.0 |
+| `upscale-sweep.wav` | scan line or upgrade reveal | ref-022: 17.9-18.4 |
 | `riser.wav` | build before a big cut (extra, not from ref-012) | none |
 
 `all-sounds-preview.wav` plays them all in the order listed.

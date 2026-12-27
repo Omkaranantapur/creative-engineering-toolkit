@@ -958,6 +958,55 @@
       "avoid": "Footage, people, news clips, brands, mascot, game artwork, wallpaper, banknotes, voice and script.",
       "notes": "Full breakdown in references/ref-021.md",
       "added": "2026-12-25"
+    },
+    {
+      "id": "ref-022",
+      "title": "One ball, 13 shots: match-cut reel and making-of promo",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-022.md",
+      "type": "motion",
+      "tags": [
+        "motion-graphics",
+        "typography",
+        "voice-over",
+        "match-cut",
+        "sfx"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "one ball through 13 card scenes"
+        },
+        {
+          "t": "0:01",
+          "s": 1,
+          "note": "outfit swaps on threes with flash frames"
+        },
+        {
+          "t": "0:12",
+          "s": 12,
+          "note": "head slice and collage burst"
+        },
+        {
+          "t": "0:14",
+          "s": 14,
+          "note": "app panel demo"
+        },
+        {
+          "t": "0:17",
+          "s": 17,
+          "note": "prints and upscale scan line"
+        },
+        {
+          "t": "0:19",
+          "s": 19,
+          "note": "call to action with mask and match cut"
+        }
+      ],
+      "copy": "One object linking all shots, tilted cards on black, ghost type, swaps every 3 frames, object-to-lens wipes, then a making-of section.",
+      "avoid": "Footage, people, sports and clothing brands, app interface, tool names, script and voice.",
+      "notes": "Full breakdown in references/ref-022.md",
+      "added": "2026-12-27"
     }
   ]
 }

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-27
+- Added ref-022 (`one-ball`): 43-effect match-cut reel with quality notes and process; four new sound effects.
+
 ## 2026-12-25
 - Added ref-021 (`dot-story`): one-dot story reel; three new sound effects.
 - Added ref-020 (`flow-text`): flow text product demo; three new sound effects.

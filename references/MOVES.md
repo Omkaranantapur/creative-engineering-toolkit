@@ -87,6 +87,12 @@ Each move is one reusable piece. "In" and "Out" say what the frame must look lik
 | TR-31 | Black ticker rows fill the frame, then peel off | 021 | 0.6 | icons → person | no |
 | TX-4 | Giant type crash, then next word rebuilds from squashed letters | 021 | 0.45 | word → word | no |
 
+| CAM-5 | Camera slides across one black canvas of tilted cards, led by an object | 022 | 0.4 | card → card | no |
+| TR-32 | Object flies at the lens, fills the frame, lands in a new scene | 022 | 0.25 | scene → scene | no |
+| TR-33 | Head slices into discs, lid lifts, props burst out | 022 | 1.3 | portrait → collage | no |
+| GR-14 | Variants swap every 3 frames with single negative frames | 022 | any | any footage | no |
+| GR-15 | Lime scan line upgrades a print from draft to sharp | 022 | 0.5 | draft → final | no |
+
 ## Data and layout
 
 | ID | Move | From | Time (s) | In → Out | Built |
