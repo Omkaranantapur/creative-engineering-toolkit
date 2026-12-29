@@ -157,6 +157,29 @@ Give each cut or text change one hit, within 0.1 s. Use clicks for fast swaps, a
 | TA-11 | Palette-swap cut, layout stays | 024 | 0.1 | card → card | no |
 | TA-12 | White flash, then one list line per frame | 024 | 0.7 | card → lineup | no |
 
+## Brand-story reel (24 fps, voiceover, ref-025)
+
+Built in `skills/story-reel` (tested with placeholders only) except BS-6, BS-7 and BS-10, which are partial: use `quad`/`tri` stagger and `smear`.
+
+| Move | Needs on screen | What happens | Leaves on screen |
+|---|---|---|---|
+| BS-1 tri-flash | any shot | negative left 2/3, white right 2/3, blur, sharp (4 frames) | new shot sharp |
+| BS-2 white-pop to black | any shot | one frame of cool white panel | black with one word |
+| BS-3 focus-snap | hard cut point | blur 14 px, 6 px, sharp | sharp shot |
+| BS-4 orange vault | photos ready | card centre, shuffle every 5 frames, type around it | card on orange |
+| BS-5 bar-before-word | a word slot | white bar 1-2 frames, then the word | word in place |
+| BS-6 grid grow | live shot | cells pop in, newest one negative for a frame | full collage |
+| BS-7 centre hole | collage | middle cell to black, captions inside | caption box |
+| BS-8 counting wall | card or shot | thumbnail wall scrolls with blur, number counts, unit drops | number and unit |
+| BS-9 year slam | black | bold year slides in with sideways blur, 12 frames | year centred |
+| BS-10 streak exit | shot on black | picture smears off sideways | black, caption stays |
+| BS-11 name drop | split screen | lead words, big name, arrow draws | name and arrow |
+| BS-12 quad boxes | phrase start | 2x2 footage, label caption at the cross | four live cells |
+| BS-13 face wall | black | grid jumps 2x2, 6x4, 14x10 | wall of faces |
+| BS-14 line-build | black | words fade and settle left to right | full sentence |
+| BS-15 triptych fill | black | columns arrive one by one as negatives | three speakers |
+| BS-16 glow end card | black | word, big quoted keyword, follow-up line | held call to action |
+
 ## Joining rules
 
 1. **Carry one thing across** every join: a shape, a line, a colour, a direction or a lens. If nothing carries, use TR-1.

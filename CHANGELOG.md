@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30
+- Added ref-025 (`founder-story`): 80 s voiceover-led story reel; style word `story`; 16 effect words and moves; `skills/story-reel` template renderer.
+
 ## 2026-12-27
 - Added ref-024 (`truck-art`): 12 fps tour announcement, 42-effect catalogue; twelve moves; one new sound effect.
 - Added ref-023 (`dot-rider`): 59 s brand showreel, 98-effect catalogue; style word `showreel`; three new sound effects.

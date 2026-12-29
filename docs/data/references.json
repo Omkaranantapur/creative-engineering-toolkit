@@ -1123,6 +1123,66 @@
       "avoid": "Act and artist names, on-screen copy, song, characters, the watermarked border art.",
       "notes": "42-effect catalogue in references/ref-024.md",
       "added": "2026-12-27"
+    },
+    {
+      "id": "ref-025",
+      "title": "Voiceover-led founder-story reel",
+      "url": "https://github.com/Omkaranantapur/creative-engineering-toolkit/blob/main/references/ref-025.md",
+      "type": "motion",
+      "tags": [
+        "brand-story",
+        "voice-over",
+        "typography",
+        "transitions",
+        "grid",
+        "sfx"
+      ],
+      "timestamps": [
+        {
+          "t": "0:00",
+          "s": 0,
+          "note": "tri-flash hook and orange vault"
+        },
+        {
+          "t": "0:06",
+          "s": 6,
+          "note": "collage grid with centre caption"
+        },
+        {
+          "t": "0:13",
+          "s": 13,
+          "note": "counting number on thumbnail wall"
+        },
+        {
+          "t": "0:22",
+          "s": 22,
+          "note": "year slam"
+        },
+        {
+          "t": "0:34",
+          "s": 34,
+          "note": "quad boxes"
+        },
+        {
+          "t": "1:01",
+          "s": 61,
+          "note": "face wall"
+        },
+        {
+          "t": "1:05",
+          "s": 65,
+          "note": "line-build on black"
+        },
+        {
+          "t": "1:18",
+          "s": 78,
+          "note": "glow end card"
+        }
+      ],
+      "copy": "One visual per spoken phrase, small centred captions, tri-flash joins, black word beats, grids and walls, teal-gold grade.",
+      "avoid": "Brands, names, faces, script, footage, music, mascot.",
+      "notes": "Effect catalogue in references/ref-025.md; template in skills/story-reel/",
+      "added": "2026-12-30"
     }
   ]
 }

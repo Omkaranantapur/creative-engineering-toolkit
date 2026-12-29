@@ -15,6 +15,7 @@ One word that loads a whole style. The owner types it after the skill name, with
 | `voiceover` | vo, voice over, daily edit | `voice-over` | Edits cut to a recorded voice |
 | `maps` | map, globe | `map` | Map and globe moves |
 | `showreel` | reel, portfolio reel | `showreel` | Many short pieces joined into one fast reel |
+| `story` | brand story, founder story, documentary reel | `brand-story` | Voiceover-led brand or founder story, built with skills/story-reel (read its SKILL.md) |
 | `charts` | graph, data | `data-viz` | Charts and figures |
 
 ## Single references
@@ -47,6 +48,13 @@ Each reference also has its own word: `/creative-toolkit magnifier` + the brief 
 | `one-ball` | ref-022 |
 | `dot-rider` | ref-023 |
 | `truck-art` | ref-024 |
+| `founder-story` | ref-025 |
+
+## Effect words (ref-025)
+
+Put any of these in a brief to ask for one move. Recipes are BS-1 to BS-16 in `MOVES.md`.
+
+`tri-flash` `white-pop` `focus-snap` `orange-vault` `bar-before-word` `grid-grow` `centre-hole` `counting-wall` `year-slam` `streak-exit` `name-drop` `quad-boxes` `face-wall` `line-build` `triptych-fill` `glow-end-card`
 
 ## Using a shortcut
 
